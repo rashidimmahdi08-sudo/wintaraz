@@ -1,0 +1,21 @@
+{
+  "name": "وین‌تراز — همراه هوشمند کاسب",
+  "short_name": "وین‌تراز",
+  "description": "سیستم هوشمند فروش، انبارداری ۵ رنگ و حسابداری ضدخطای مغازه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

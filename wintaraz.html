@@ -1,0 +1,3785 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>وین‌تراز (WinTaraz) — همراه هوشمند کاسب</title>
+  <!-- Online Persian font with graceful offline system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       WIN-TARAZ DESIGN TOKENS & BASE STYLES (100% OFFLINE-SAFE PURE CSS)
+       ========================================================================== */
+    :root {
+      --emerald-900: #063B2B;
+      --emerald-800: #0B4F3A;
+      --emerald-700: #11664B;
+      --emerald-100: #E6F3EE;
+      --emerald-50:  #F2F9F6;
+
+      --gold-600: #9E782B;
+      --gold-500: #C59B43;
+      --gold-200: #E8D5A8;
+      --gold-100: #F5EFE0;
+
+      --bg-app:     #F4F6F8;
+      --bg-surface: #FFFFFF;
+      --border:     #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --text-main:  #0F172A;
+      --text-muted: #475569;
+      --text-soft:  #64748B;
+
+      /* Standardized 5-Color Inventory Semantics */
+      --inv-black-bg: #1E293B; --inv-black-tx: #FFFFFF; --inv-black-soft: #F1F5F9;
+      --inv-red-bg:   #DC2626; --inv-red-tx:   #FFFFFF; --inv-red-soft:   #FEF2F2; --inv-red-border: #FECACA;
+      --inv-amber-bg: #D97706; --inv-amber-tx: #FFFFFF; --inv-amber-soft: #FFFBEB; --inv-amber-border: #FDE68A;
+      --inv-green-bg: #15803D; --inv-green-tx: #FFFFFF; --inv-green-soft: #F0FDF4; --inv-green-border: #BBF7D0;
+      --inv-blue-bg:  #2563EB; --inv-blue-tx:  #FFFFFF; --inv-blue-soft:  #EFF6FF; --inv-blue-border: #BFDBFE;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+
+      --sidebar-w: 268px;
+      --header-h: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.16s ease;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    input, select, textarea {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      background: #fff;
+      color: var(--text-main);
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-800);
+      box-shadow: 0 0 0 3px rgba(11, 79, 58, 0.12);
+    }
+
+    /* ==========================================================================
+       APP SHELL LAYOUT (RTL SIDEBAR + HEADER + MAIN + MOBILE BOTTOM NAV)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--emerald-900);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      box-shadow: -2px 0 12px rgba(6, 59, 43, 0.18);
+    }
+
+    .brand-box {
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #fff;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--gold-200);
+      margin: 2px 0 0;
+      font-weight: 500;
+    }
+
+    .nav-list {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 500;
+      font-size: 13.5px;
+      text-align: right;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: var(--emerald-800);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--gold-500);
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-badge {
+      background: #DC2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(197, 155, 67, 0.18);
+      color: var(--gold-200);
+      border: 1px solid rgba(197, 155, 67, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    /* Main Workspace */
+    .main-area {
+      margin-right: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: var(--header-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-brand {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-heading {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .today-date {
+      font-size: 12px;
+      color: var(--text-soft);
+      background: var(--bg-app);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .integrity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--inv-green-soft);
+      color: var(--inv-green-bg);
+      border: 1px solid var(--inv-green-border);
+      white-space: nowrap;
+    }
+
+    .integrity-badge.broken {
+      background: var(--inv-red-soft);
+      color: var(--inv-red-bg);
+      border-color: var(--inv-red-border);
+    }
+
+    /* Role Switcher */
+    .role-switcher {
+      display: inline-flex;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .role-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .role-btn.active {
+      background: var(--emerald-800);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-btn.cashier-active {
+      background: var(--gold-500);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .content-container {
+      padding: 22px 24px 36px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      z-index: 45;
+      padding: 6px 4px;
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.07);
+    }
+
+    .mobile-nav-inner {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .mnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      padding: 6px 6px;
+      border-radius: 10px;
+      position: relative;
+      min-width: 58px;
+    }
+
+    .mnav-btn.active {
+      color: var(--emerald-800);
+      background: var(--emerald-50);
+    }
+
+    .mnav-badge {
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      background: #DC2626;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* ==========================================================================
+       REUSABLE CARDS, BUTTONS, GRIDS, TABLES, BADGES
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card {
+      margin-top: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin: 3px 0 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pos-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--emerald-800);
+    }
+
+    .kpi-card.gold::before { background: var(--gold-500); }
+    .kpi-card.green::before { background: var(--inv-green-bg); }
+    .kpi-card.red::before { background: var(--inv-red-bg); }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.3px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--emerald-800);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--emerald-900);
+    }
+
+    .btn-gold {
+      background: var(--gold-500);
+      color: #fff;
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-600);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-app);
+      border-color: var(--emerald-800);
+      color: var(--emerald-800);
+    }
+
+    .btn-danger {
+      background: #DC2626;
+      color: #fff;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #B91C1C;
+    }
+
+    .btn-danger-soft {
+      background: var(--inv-red-soft);
+      color: var(--inv-red-bg);
+      border: 1px solid var(--inv-red-border);
+    }
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #FEE2E2;
+    }
+
+    .btn-success-soft {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+      border: 1px solid #B6DFCF;
+    }
+
+    /* Alerts & Banners */
+    .alert {
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .alert-danger {
+      background: var(--inv-red-soft);
+      border: 1px solid var(--inv-red-border);
+      color: #991B1B;
+    }
+
+    .alert-warning {
+      background: var(--inv-amber-soft);
+      border: 1px solid var(--inv-amber-border);
+      color: #92400E;
+    }
+
+    .alert-success {
+      background: var(--inv-green-soft);
+      border: 1px solid var(--inv-green-border);
+      color: #166534;
+    }
+
+    .alert-gold {
+      background: var(--gold-100);
+      border: 1px solid var(--gold-200);
+      color: #6B4F15;
+    }
+
+    /* 5-Color Inventory Badges */
+    .inv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .inv-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-black { background: #1E293B; color: #fff; }
+    .status-black .inv-dot { background: #94A3B8; }
+
+    .status-red { background: var(--inv-red-soft); color: #B91C1C; border: 1px solid var(--inv-red-border); }
+    .status-red .inv-dot { background: #DC2626; }
+
+    .status-yellow { background: var(--inv-amber-soft); color: #B45309; border: 1px solid var(--inv-amber-border); }
+    .status-yellow .inv-dot { background: #D97706; }
+
+    .status-green { background: var(--inv-green-soft); color: #15803D; border: 1px solid var(--inv-green-border); }
+    .status-green .inv-dot { background: #16A34A; }
+
+    .status-blue { background: var(--inv-blue-soft); color: #1D4ED8; border: 1px solid var(--inv-blue-border); }
+    .status-blue .inv-dot { background: #2563EB; }
+
+    /* 5-Color Health Bar */
+    .health-bar-wrap {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #E2E8F0;
+      margin: 12px 0 14px;
+      gap: 2px;
+    }
+
+    .health-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+      cursor: pointer;
+    }
+    .health-seg:hover { opacity: 0.85; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-muted);
+    }
+
+    .filter-pill.active {
+      border-color: var(--emerald-800);
+      background: var(--emerald-800);
+      color: #fff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 620px;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: #FAFBFD;
+    }
+
+    tfoot td {
+      background: var(--emerald-50);
+      font-weight: 800;
+      padding: 11px 12px;
+      border-top: 2px solid var(--emerald-800);
+      color: var(--emerald-900);
+    }
+
+    /* POS Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .prod-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .prod-card:hover {
+      border-color: var(--emerald-800);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .prod-card.out-of-stock {
+      border-style: dashed;
+      border-color: #94A3B8;
+      background: #F8FAFC;
+    }
+
+    .prod-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .prod-sku {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .prod-price {
+      font-weight: 800;
+      color: var(--emerald-800);
+      font-size: 13.5px;
+    }
+
+    /* Cart Panel */
+    .cart-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FAFBFD;
+      margin-bottom: 8px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      font-weight: 800;
+      color: var(--emerald-800);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover { background: var(--emerald-50); }
+
+    .qty-val {
+      min-width: 30px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .pay-opt {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: #fff;
+      text-align: center;
+    }
+
+    .pay-opt.selected {
+      border-color: var(--emerald-800);
+      background: var(--emerald-50);
+      color: var(--emerald-900);
+    }
+
+    /* Side-by-Side Receipt Verification */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .receipt-preview {
+      background: #FFFDF7;
+      border: 1px solid var(--gold-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: inset 0 0 0 1px rgba(197, 155, 67, 0.1);
+    }
+
+    .receipt-preview img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .paper-bill-mock {
+      font-size: 12px;
+      border: 1px dashed #B45309;
+      padding: 12px;
+      border-radius: 8px;
+      background: #FFFBEB;
+      color: #451A03;
+    }
+
+    .row-error td {
+      background: #FEF2F2 !important;
+    }
+
+    .row-anomaly td {
+      background: #FFFBEB !important;
+    }
+
+    /* Velocity Recommendation Card */
+    .ddmrp-card {
+      background: linear-gradient(135deg, #F5EFE0 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--gold-200);
+      border-right: 5px solid var(--gold-500);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-top: 18px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 20px 22px;
+      animation: popIn 0.16s ease-out;
+    }
+
+    .modal-box.wide {
+      max-width: 680px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin: 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--emerald-900);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-right: 4px solid var(--gold-500);
+      animation: slideUp 0.2s ease;
+    }
+
+    .toast.error { background: #991B1B; border-right-color: #FCA5A5; }
+    .toast.warn  { background: #92400E; border-right-color: #FCD34D; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Utility */
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .flex-wrap { flex-wrap: wrap; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .text-sm { font-size: 12.5px; }
+    .text-xs { font-size: 11.5px; }
+    .text-muted { color: var(--text-soft); }
+    .text-emerald { color: var(--emerald-800); }
+    .text-danger { color: #DC2626; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE & TABLET FIRST-CLASS SUPPORT)
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pos-grid { grid-template-columns: 1fr; }
+      .verify-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .main-area { margin-right: 0; padding-bottom: 78px; }
+      .mobile-brand { display: flex; }
+      .mobile-nav { display: block; }
+      .topbar { padding: 0 14px; height: auto; min-height: 60px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+      .content-container { padding: 14px 12px 24px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .today-date { display: none; }
+      .toast-container { bottom: 82px; left: 12px; right: 12px; max-width: none; }
+    }
+
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
+      .integrity-badge { font-size: 11px; padding: 4px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo-wrap" aria-hidden="true">
+          <!-- Custom Inline SVG Logo: Golden Balance Scale + Deep Emerald Checkmark -->
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Center Pillar -->
+            <path d="M32 10L34.6 38H29.4L32 10Z" fill="#C59B43"/>
+            <rect x="23" y="47" width="18" height="4" rx="2" fill="#C59B43"/>
+            <!-- Horizontal Beam -->
+            <rect x="11" y="21" width="42" height="3.8" rx="1.9" fill="#C59B43"/>
+            <circle cx="12" cy="22.9" r="3.4" fill="#C59B43"/>
+            <circle cx="52" cy="22.9" r="3.4" fill="#C59B43"/>
+            <!-- Scale Pans -->
+            <path d="M6.5 32.5C6.5 36.2 9.2 38.8 12.5 38.8C15.8 38.8 18.5 36.2 18.5 32.5H6.5Z" fill="#C59B43"/>
+            <path d="M45.5 32.5C45.5 36.2 48.2 38.8 51.5 38.8C54.8 38.8 57.5 36.2 57.5 32.5H45.5Z" fill="#C59B43"/>
+            <!-- Deep Emerald Checkmark Cutting Cleanly Through Center -->
+            <path d="M21.5 29.5L30.8 41.5L51.5 13.5" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21.5 29.5L30.8 41.5L51.5 13.5" stroke="#0B4F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">وین‌تراز</h1>
+          <p class="brand-sub">همراه هوشمند کاسب</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktopNav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-pill">
+          <span class="dot-pulse"></span>
+          <span>ذخیره‌سازی آفلاین روی دستگاه فعال</span>
+        </div>
+        <div>دفتر کل دوبل تغییرناپذیر · نسخه MVP ۱.۰</div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <div class="mobile-brand">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+              <path d="M32 10L34.6 38H29.4L32 10Z" fill="#C59B43"/>
+              <rect x="11" y="21" width="42" height="3.8" rx="1.9" fill="#C59B43"/>
+              <path d="M6.5 32.5C6.5 36.2 9.2 38.8 12.5 38.8C15.8 38.8 18.5 36.2 18.5 32.5H6.5Z" fill="#C59B43"/>
+              <path d="M45.5 32.5C45.5 36.2 48.2 38.8 51.5 38.8C54.8 38.8 57.5 36.2 57.5 32.5H45.5Z" fill="#C59B43"/>
+              <path d="M21.5 29.5L30.8 41.5L51.5 13.5" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21.5 29.5L30.8 41.5L51.5 13.5" stroke="#0B4F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <strong style="color:var(--emerald-900);font-size:15px;">وین‌تراز</strong>
+          </div>
+          <h2 class="page-heading" id="pageHeading">داشبورد و سود واقعی</h2>
+          <span class="today-date" id="todayJalali"></span>
+        </div>
+
+        <div class="topbar-left">
+          <div id="integrityBadge" class="integrity-badge" title="بررسی لحظه‌ای تراز بودن جمع بدهکار و بستانکار در تمام اسناد دفتر کل">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>تراز کل: ۱۰۰٪ سالم</span>
+          </div>
+
+          <div class="role-switcher" role="group" aria-label="تغییر نقش کاربری">
+            <button type="button" class="role-btn" id="btnRoleOwner" onclick="requestRoleSwitch('owner')">مدیر (صاحب کسب‌وکار)</button>
+            <button type="button" class="role-btn" id="btnRoleCashier" onclick="requestRoleSwitch('cashier')">فروشنده / صندوقدار</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-container" id="appRoot"></main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+    <nav class="mobile-nav">
+      <div class="mobile-nav-inner" id="mobileNav"></div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Generic Dynamic Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==========================================================================
+       WIN-TARAZ (وین‌تراز) OFFLINE-FIRST DOUBLE-ENTRY ENGINE & UI
+       Pure Vanilla JS — Zero External Runtime Dependencies — 100% LocalStorage
+       ========================================================================== */
+
+    const STORAGE_KEY = 'wintaraz_db_v1';
+    const OWNER_PIN = '1234';
+    const CASHIER_MAX_DISCOUNT_PCT = 5;
+
+    // Account Catalog (Hidden Double-Entry Core)
+    const ACCOUNTS = {
+      '1010': 'صندوق (نقد)',
+      '1020': 'کارت‌خوان و بانک (POS)',
+      '1100': 'حساب‌های دریافتنی (نسیه مشتریان)',
+      '1150': 'اسناد دریافتنی (چک صیادی)',
+      '1200': 'موجودی کالای انبار',
+      '2010': 'حساب‌های پرداختنی (تأمین‌کنندگان)',
+      '3010': 'سرمایه اولیه و تعدیلات',
+      '4010': 'درآمد فروش کالا',
+      '5010': 'بهای تمام‌شده کالای فروش‌رفته (COGS)',
+      '5090': 'کسری / اضافه صندوق'
+    };
+
+    // Navigation Tabs Definition
+    const TABS = [
+      { id: 'dashboard', label: 'داشبورد و سود واقعی', short: 'داشبورد', ownerOnly: true, icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>' },
+      { id: 'pos', label: 'فروش سریع (صندوق)', short: 'صندوق', ownerOnly: false, icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' },
+      { id: 'inventory', label: 'انبار هوشمند ۵ رنگ', short: 'انبار', ownerOnly: false, icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>' },
+      { id: 'inbox', label: 'صندوق تأیید مدیر', short: 'تأیید مدیر', ownerOnly: true, icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' },
+      { id: 'eod', label: 'بستن روز و دفتر کل', short: 'بستن روز', ownerOnly: false, icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' }
+    ];
+
+    // Ephemeral UI State
+    let ui = {
+      role: 'owner', // 'owner' | 'cashier'
+      tab: 'dashboard',
+      posSearch: '',
+      cart: [],
+      paymentMethod: 'cash', // 'cash' | 'pos' | 'credit' | 'sayyad'
+      customerName: '',
+      sayyadDueDate: '',
+      sayyadId: '',
+      posError: '',
+      invFilter: 'all', // 'all' | 'black' | 'red' | 'yellow' | 'green' | 'blue'
+      invSearch: '',
+      selectedDraftId: null,
+      speechListening: false,
+      eodCashInput: '',
+      eodPosInput: '',
+      eodNote: ''
+    };
+
+    // Persistent Database State
+    let db = null;
+
+    /* ==========================================================================
+       PERSIAN FORMATTING, JALALI DATES & SAFE NUMBER PARSING
+       ========================================================================== */
+    const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+
+    function toFaDigits(str) {
+      return String(str).replace(/\d/g, d => FA_DIGITS[d]);
+    }
+
+    function toEnDigits(str) {
+      return String(str || '')
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function parseNum(val) {
+      const cleaned = toEnDigits(String(val || '')).replace(/[^0-9.-]/g, '');
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function formatNumber(n) {
+      const num = Math.round(Number(n) || 0);
+      const formatted = Math.abs(num).toLocaleString('en-US');
+      return (num < 0 ? '−' : '') + toFaDigits(formatted);
+    }
+
+    function formatToman(n) {
+      return `${formatNumber(n)} تومان`;
+    }
+
+    function formatJalali(isoDate, withTime = false) {
+      try {
+        const d = isoDate ? new Date(isoDate) : new Date();
+        const opts = withTime
+          ? { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }
+          : { year: 'numeric', month: 'long', day: 'numeric' };
+        return new Intl.DateTimeFormat('fa-IR-u-ca-persian', opts).format(d);
+      } catch (e) {
+        return toFaDigits(new Date(isoDate || Date.now()).toLocaleDateString('fa-IR'));
+      }
+    }
+
+    function formatJalaliShort(isoDate) {
+      try {
+        const d = isoDate ? new Date(isoDate) : new Date();
+        return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+      } catch (e) {
+        return toFaDigits('۱۴۰۵/۰۹/۰۴');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    /* ==========================================================================
+       IMMUTABLE DOUBLE-ENTRY LEDGER ENGINE
+       ========================================================================== */
+    function createBalancedEntry({ dateIso, ref, description, type, createdBy, lines }) {
+      const cleanLines = lines
+        .filter(l => Math.round(l.debit || 0) > 0 || Math.round(l.credit || 0) > 0)
+        .map(l => ({
+          accountCode: l.accountCode,
+          accountName: ACCOUNTS[l.accountCode] || l.accountName || l.accountCode,
+          debit: Math.round(l.debit || 0),
+          credit: Math.round(l.credit || 0)
+        }));
+
+      const totalDebit = cleanLines.reduce((s, l) => s + l.debit, 0);
+      const totalCredit = cleanLines.reduce((s, l) => s + l.credit, 0);
+
+      if (cleanLines.length < 2 || totalDebit <= 0 || totalDebit !== totalCredit) {
+        throw new Error(`خطای هسته حسابداری: سند «${description}» تراز نیست (بدهکار: ${totalDebit}، بستانکار: ${totalCredit})`);
+      }
+
+      return Object.freeze({
+        id: uid('jrn'),
+        dateIso: dateIso || new Date().toISOString(),
+        ref,
+        description,
+        type,
+        createdBy: createdBy || (ui.role === 'owner' ? 'مدیر' : 'صندوقدار'),
+        status: 'POSTED',
+        lines: cleanLines
+      });
+    }
+
+    function postJournal(targetDb, entrySpec) {
+      const entry = createBalancedEntry(entrySpec);
+      targetDb.ledger.push(entry);
+      return entry;
+    }
+
+    function verifyLedgerIntegrity(targetDb = db) {
+      let totalDebit = 0;
+      let totalCredit = 0;
+      let allBalanced = true;
+      for (const entry of targetDb.ledger) {
+        let eD = 0, eC = 0;
+        for (const line of entry.lines) {
+          eD += line.debit;
+          eC += line.credit;
+        }
+        if (eD !== eC) allBalanced = false;
+        totalDebit += eD;
+        totalCredit += eC;
+      }
+      return {
+        healthy: allBalanced && totalDebit === totalCredit,
+        totalDebit,
+        totalCredit,
+        entryCount: targetDb.ledger.length
+      };
+    }
+
+    function getAccountBalance(accountCode) {
+      // Asset & Expense accounts: Debit - Credit; Liability/Equity/Revenue: Credit - Debit
+      const isDebitNormal = accountCode.startsWith('1') || accountCode.startsWith('5');
+      let sumD = 0, sumC = 0;
+      for (const entry of db.ledger) {
+        for (const line of entry.lines) {
+          if (line.accountCode === accountCode) {
+            sumD += line.debit;
+            sumC += line.credit;
+          }
+        }
+      }
+      return isDebitNormal ? (sumD - sumC) : (sumC - sumD);
+    }
+
+    /* ==========================================================================
+       5-COLOR INVENTORY STATUS ENGINE
+       ========================================================================== */
+    function getInventoryStatus(prod) {
+      const s = prod.stock;
+      if (s <= 0) {
+        return {
+          key: 'black', label: 'مشکی (ناموجود)', short: 'ناموجود', cls: 'status-black',
+          color: '#1E293B', icon: '✕', action: 'تأمین فوری یا بررسی انبار'
+        };
+      }
+      if (s <= prod.redThreshold) {
+        return {
+          key: 'red', label: 'قرمز (بحرانی)', short: 'بحرانی', cls: 'status-red',
+          color: '#DC2626', icon: '!', action: 'سفارش اضطراری امروز'
+        };
+      }
+      if (s <= prod.yellowThreshold) {
+        return {
+          key: 'yellow', label: 'زرد (نقطه سفارش)', short: 'نقطه سفارش', cls: 'status-yellow',
+          color: '#D97706', icon: '▲', action: 'افزودن به لیست خرید'
+        };
+      }
+      if (s <= prod.maxThreshold) {
+        return {
+          key: 'green', label: 'سبز (متعادل)', short: 'متعادل', cls: 'status-green',
+          color: '#15803D', icon: '✓', action: 'موجودی کاملاً سالم'
+        };
+      }
+      return {
+        key: 'blue', label: 'آبی (انباشت / راکد)', short: 'انباشت', cls: 'status-blue',
+        color: '#2563EB', icon: '◆', action: 'تخفیف یا فروش ترکیبی'
+      };
+    }
+
+    /* ==========================================================================
+       DEMO SEED & EMPTY STORE INITIALIZERS (100% MATHEMATICALLY BALANCED)
+       ========================================================================== */
+    function buildDemoDatabase() {
+      const now = new Date();
+      const todayIso = now.toISOString();
+      const twoHoursAgo = new Date(now.getTime() - 2 * 3600 * 1000).toISOString();
+      const yesterdayIso = new Date(now.getTime() - 26 * 3600 * 1000).toISOString();
+      const openingIso = new Date(now.getTime() - 5 * 24 * 3600 * 1000).toISOString();
+
+      const seedDb = {
+        version: 1,
+        shopName: 'فروشگاه دیجیتال و لوازم جانبی نمونه',
+        seq: { sale: 1004, purchase: 4030, eod: 101 },
+        products: [
+          { id: 'p1', sku: 'SAM-25W', name: 'شارژر فست ۲۵ وات سامسونگ', unit: 'عدد', stock: 0, avgCost: 420000, lastPurchaseCost: 420000, sellPrice: 580000, redThreshold: 5, yellowThreshold: 12, maxThreshold: 30, avgDailySales: 2.5 },
+          { id: 'p2', sku: 'CBL-TC1', name: 'کابل تایپ‌سی اورجینال ۱ متری', unit: 'عدد', stock: 4, avgCost: 185000, lastPurchaseCost: 185000, sellPrice: 280000, redThreshold: 8, yellowThreshold: 20, maxThreshold: 60, avgDailySales: 5.0 },
+          { id: 'p3', sku: 'GLS-MAT', name: 'گلس سرامیکی مات (پرفروش)', unit: 'عدد', stock: 14, avgCost: 65000, lastPurchaseCost: 65000, sellPrice: 130000, redThreshold: 10, yellowThreshold: 25, maxThreshold: 80, avgDailySales: 4.0 },
+          { id: 'p4', sku: 'PBK-10K', name: 'پاوربانک ۱۰ هزار شیائومی', unit: 'عدد', stock: 18, avgCost: 920000, lastPurchaseCost: 920000, sellPrice: 1180000, redThreshold: 5, yellowThreshold: 12, maxThreshold: 30, avgDailySales: 1.4 },
+          { id: 'p5', sku: 'ANK-R50', name: 'هندزفری بلوتوث انکر R50i', unit: 'عدد', stock: 12, avgCost: 1150000, lastPurchaseCost: 1150000, sellPrice: 1490000, redThreshold: 4, yellowThreshold: 10, maxThreshold: 25, avgDailySales: 1.1 },
+          { id: 'p6', sku: 'CAS-SIL', name: 'قاب سیلیکونی رنگی (پک عمومی)', unit: 'عدد', stock: 95, avgCost: 75000, lastPurchaseCost: 75000, sellPrice: 150000, redThreshold: 15, yellowThreshold: 30, maxThreshold: 70, avgDailySales: 0.4 },
+          { id: 'p7', sku: 'APL-20W', name: 'آداپتور ۲۰ وات اپل درجه ۱', unit: 'عدد', stock: 22, avgCost: 490000, lastPurchaseCost: 490000, sellPrice: 680000, redThreshold: 6, yellowThreshold: 15, maxThreshold: 40, avgDailySales: 1.8 },
+          { id: 'p8', sku: 'JBL-GO3', name: 'اسپیکر بلوتوث قابل‌حمل JBL Go', unit: 'عدد', stock: 3, avgCost: 1850000, lastPurchaseCost: 1850000, sellPrice: 2350000, redThreshold: 4, yellowThreshold: 8, maxThreshold: 18, avgDailySales: 0.7 }
+        ],
+        sales: [],
+        ledger: [],
+        approvalInbox: [
+          {
+            id: 'draft_sample_4029',
+            createdAt: twoHoursAgo,
+            sourceType: 'sample',
+            supplierName: 'پخش عمده علاءالدین (فاکتور کاغذی #۴۰۲۹)',
+            invoiceRef: '۴۰۲۹',
+            paymentMode: 'credit',
+            rawNote: 'فاکتور خرید استخراج‌شده از عکس — دارای یک اشتباه ریال/تومان (یک صفر اضافه) در ردیف ۱ و یک خطای جمع در ردیف ۲ برای تست سیستم خطاگیر.',
+            imageDataUrl: null,
+            reportedGrandTotal: 66250000,
+            overrideAnomalyConfirmed: false,
+            items: [
+              { id: 'li1', productId: 'p2', name: 'کابل تایپ‌سی اورجینال ۱ متری', qty: 30, unitPrice: 1850000, reportedLineTotal: 55500000 },
+              { id: 'li2', productId: 'p7', name: 'آداپتور ۲۰ وات اپل درجه ۱', qty: 10, unitPrice: 520000, reportedLineTotal: 5000000 },
+              { id: 'li3', productId: 'p4', name: 'پاوربانک ۱۰ هزار شیائومی', qty: 5, unitPrice: 1150000, reportedLineTotal: 5750000 }
+            ]
+          }
+        ],
+        quarantineQueue: [],
+        eodHistory: [],
+        ddmrpRecommendations: [
+          {
+            id: 'rec_p2',
+            productId: 'p2',
+            productName: 'کابل تایپ‌سی اورجینال ۱ متری',
+            avgDailySales: 5,
+            leadTimeDays: 4,
+            currentRed: 8,
+            currentYellow: 20,
+            suggestedRed: 12,
+            suggestedYellow: 32,
+            reason: 'میانگین فروش ۳۰ روز گذشته ۵ عدد در روز و زمان تحویل تأمین‌کننده ۴ روز است. با آستانه فعلی (۲۰ عدد)، پیش از رسیدن بار جدید دچار کمبود می‌شوید.',
+            dismissed: false
+          }
+        ]
+      };
+
+      // 1. Opening Cash Balance (5,000,000 Tomans)
+      postJournal(seedDb, {
+        dateIso: openingIso,
+        ref: 'OPN-001',
+        description: 'موجودی نقد ابتدای دوره صندوق',
+        type: 'opening',
+        createdBy: 'مدیر',
+        lines: [
+          { accountCode: '1010', debit: 5000000, credit: 0 },
+          { accountCode: '3010', debit: 0, credit: 5000000 }
+        ]
+      });
+
+      // 2. Opening Inventory Valuation (including sold quantities so post-sale stocks equal exact target)
+      const histSalesSpec = [
+        {
+          ref: 'SAL-1001', dateIso: yesterdayIso, paymentMethod: 'pos', customerName: 'مشتری حضوری',
+          items: [{ productId: 'p4', qty: 2, unitPrice: 1180000 }, { productId: 'p3', qty: 3, unitPrice: 130000 }]
+        },
+        {
+          ref: 'SAL-1002', dateIso: twoHoursAgo, paymentMethod: 'cash', customerName: 'مشتری حضوری',
+          items: [{ productId: 'p5', qty: 1, unitPrice: 1490000 }, { productId: 'p2', qty: 4, unitPrice: 280000 }]
+        },
+        {
+          ref: 'SAL-1003', dateIso: todayIso, paymentMethod: 'pos', customerName: 'آقای رضایی',
+          items: [{ productId: 'p7', qty: 2, unitPrice: 680000 }, { productId: 'p8', qty: 1, unitPrice: 2350000 }]
+        }
+      ];
+
+      // Add historical sold units temporarily so opening inventory covers them cleanly
+      const openingValue = seedDb.products.reduce((sum, p) => {
+        let soldQty = 0;
+        histSalesSpec.forEach(s => s.items.forEach(i => { if (i.productId === p.id) soldQty += i.qty; }));
+        return sum + (p.stock + soldQty) * p.avgCost;
+      }, 0);
+
+      postJournal(seedDb, {
+        dateIso: openingIso,
+        ref: 'OPN-002',
+        description: 'ارزش موجودی کالای ابتدای دوره انبار',
+        type: 'opening',
+        createdBy: 'مدیر',
+        lines: [
+          { accountCode: '1200', debit: openingValue, credit: 0 },
+          { accountCode: '3010', debit: 0, credit: openingValue }
+        ]
+      });
+
+      // 3. Post the 3 historical sales cleanly into Ledger & Sales array
+      histSalesSpec.forEach(spec => {
+        let totalRev = 0;
+        let totalCogs = 0;
+        const saleItems = spec.items.map(it => {
+          const p = seedDb.products.find(x => x.id === it.productId);
+          const lineTotal = it.qty * it.unitPrice;
+          const lineCogs = it.qty * p.avgCost;
+          totalRev += lineTotal;
+          totalCogs += lineCogs;
+          return {
+            productId: p.id,
+            name: p.name,
+            qty: it.qty,
+            unitPrice: it.unitPrice,
+            unitCostSnapshot: p.avgCost,
+            lineTotal,
+            lineCogs
+          };
+        });
+
+        const payAcc = spec.paymentMethod === 'cash' ? '1010' : '1020';
+        postJournal(seedDb, {
+          dateIso: spec.dateIso,
+          ref: spec.ref,
+          description: `فروش کالا — فاکتور ${spec.ref} (${spec.customerName})`,
+          type: 'sale',
+          createdBy: 'مدیر',
+          lines: [
+            { accountCode: payAcc, debit: totalRev, credit: 0 },
+            { accountCode: '4010', debit: 0, credit: totalRev },
+            { accountCode: '5010', debit: totalCogs, credit: 0 },
+            { accountCode: '1200', debit: 0, credit: totalCogs }
+          ]
+        });
+
+        seedDb.sales.unshift({
+          id: uid('sale'),
+          ref: spec.ref,
+          dateIso: spec.dateIso,
+          paymentMethod: spec.paymentMethod,
+          customerName: spec.customerName,
+          sayyadDueDate: '',
+          totalRevenue: totalRev,
+          totalCogs: totalCogs,
+          netProfit: totalRev - totalCogs,
+          quarantined: false,
+          createdBy: 'مدیر',
+          items: saleItems
+        });
+      });
+
+      return seedDb;
+    }
+
+    function buildEmptyDatabase() {
+      return {
+        version: 1,
+        shopName: 'فروشگاه من',
+        seq: { sale: 1001, purchase: 4001, eod: 101 },
+        products: [],
+        sales: [],
+        ledger: [],
+        approvalInbox: [],
+        quarantineQueue: [],
+        eodHistory: [],
+        ddmrpRecommendations: []
+      };
+    }
+
+    function saveDb() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (err) {
+        showToast('خطا در ذخیره‌سازی حافظه محلی مرورگر!', 'error');
+      }
+    }
+
+    function loadDb() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.ledger)) {
+            db = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback to demo seed
+      }
+      db = buildDemoDatabase();
+      saveDb();
+    }
+
+    /* ==========================================================================
+       TOASTS & CUSTOM MODALS (ZERO alert() / confirm())
+       ========================================================================== */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${type === 'error' ? 'error' : type === 'warn' ? 'warn' : ''}`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 3600);
+    }
+
+    function openModal(html, wide = false) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const box = document.getElementById('modalBox');
+      box.className = wide ? 'modal-box wide' : 'modal-box';
+      box.innerHTML = html;
+      backdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    /* ==========================================================================
+       ROLE SWITCHER (BLIND-COST PRIVACY + OWNER PIN)
+       ========================================================================== */
+    function requestRoleSwitch(targetRole) {
+      if (targetRole === ui.role) return;
+      if (targetRole === 'cashier') {
+        ui.role = 'cashier';
+        if (ui.tab === 'dashboard' || ui.tab === 'inbox') ui.tab = 'pos';
+        showToast('حالت فروشنده / صندوقدار فعال شد. قیمت خرید و سود مخفی شدند.', 'warn');
+        renderAll();
+        return;
+      }
+      // Switching back to Owner requires PIN
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">ورود به حالت مدیر (صاحب کسب‌وکار)</h3>
+          <button type="button" onclick="closeModal()" style="font-size:18px;color:var(--text-soft)">✕</button>
+        </div>
+        <p class="text-sm text-muted mb-3">برای مشاهده سود خالص، قیمت خرید کالاها، صندوق تأیید و دفتر کل، رمز مدیر را وارد کنید.</p>
+        <div class="form-group">
+          <label class="form-label">رمز عبور مدیر</label>
+          <input type="password" id="ownerPinInput" placeholder="رمز ۴ رقمی را وارد کنید" inputmode="numeric" autofocus onkeydown="if(event.key==='Enter')confirmOwnerPin()" />
+          <div class="text-xs text-muted mt-2">راهنمای آزمایشی دمو: رمز پیش‌فرض <strong>۱۲۳۴</strong> است.</div>
+        </div>
+        <div id="pinErrorBox" class="alert alert-danger hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">انصراف</button>
+          <button type="button" class="btn btn-primary" onclick="confirmOwnerPin()">ورود به پنل مدیر</button>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('ownerPinInput')?.focus(), 60);
+    }
+
+    function confirmOwnerPin() {
+      const val = toEnDigits((document.getElementById('ownerPinInput')?.value || '').trim());
+      if (val === OWNER_PIN) {
+        ui.role = 'owner';
+        closeModal();
+        showToast('خوش آمدید! دسترسی کامل مدیر فعال شد.');
+        renderAll();
+      } else {
+        const box = document.getElementById('pinErrorBox');
+        if (box) {
+          box.textContent = 'رمز واردشده نادرست است. برای تست دمو عدد ۱۲۳۴ را وارد کنید.';
+          box.classList.remove('hidden');
+        }
+      }
+    }
+
+    /* ==========================================================================
+       NAVIGATION & HEADER RENDERING
+       ========================================================================== */
+    function setTab(tabId) {
+      const t = TABS.find(x => x.id === tabId);
+      if (!t) return;
+      if (t.ownerOnly && ui.role !== 'owner') {
+        showToast('این بخش فقط برای مدیر کسب‌وکار در دسترس است.', 'warn');
+        return;
+      }
+      ui.tab = tabId;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getPendingCount() {
+      return db.approvalInbox.length + db.quarantineQueue.length;
+    }
+
+    function renderNavigation() {
+      const pending = getPendingCount();
+      const visibleTabs = TABS.filter(t => !t.ownerOnly || ui.role === 'owner');
+
+      // Desktop Sidebar
+      document.getElementById('desktopNav').innerHTML = visibleTabs.map(t => `
+        <button type="button" class="nav-item ${ui.tab === t.id ? 'active' : ''}" onclick="setTab('${t.id}')">
+          <span class="nav-item-left">
+            ${t.icon}
+            <span>${t.label}</span>
+          </span>
+          ${t.id === 'inbox' && pending > 0 ? `<span class="nav-badge">${toFaDigits(pending)}</span>` : ''}
+        </button>
+      `).join('');
+
+      // Mobile Bottom Nav
+      document.getElementById('mobileNav').innerHTML = visibleTabs.map(t => `
+        <button type="button" class="mnav-btn ${ui.tab === t.id ? 'active' : ''}" onclick="setTab('${t.id}')">
+          ${t.icon}
+          <span>${t.short}</span>
+          ${t.id === 'inbox' && pending > 0 ? `<span class="mnav-badge">${toFaDigits(pending)}</span>` : ''}
+        </button>
+      `).join('');
+
+      // Header Metadata
+      const curTab = TABS.find(x => x.id === ui.tab);
+      document.getElementById('pageHeading').textContent = curTab ? curTab.label : 'وین‌تراز';
+      document.getElementById('todayJalali').textContent = formatJalali(new Date().toISOString());
+
+      // Role Buttons
+      const btnOwner = document.getElementById('btnRoleOwner');
+      const btnCashier = document.getElementById('btnRoleCashier');
+      btnOwner.className = `role-btn ${ui.role === 'owner' ? 'active' : ''}`;
+      btnCashier.className = `role-btn ${ui.role === 'cashier' ? 'cashier-active' : ''}`;
+
+      // Live Integrity Badge
+      const integrity = verifyLedgerIntegrity();
+      const badge = document.getElementById('integrityBadge');
+      if (integrity.healthy) {
+        badge.className = 'integrity-badge';
+        badge.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>تراز کل: ۱۰۰٪ سالم</span>`;
+      } else {
+        badge.className = 'integrity-badge broken';
+        badge.innerHTML = `<span>⚠ خطای تراز دفتر کل!</span>`;
+      }
+    }
+
+    /* ==========================================================================
+       TAB 1: OWNER DASHBOARD & REAL PROFIT (داشبورد و سود واقعی)
+       ========================================================================== */
+    function isSameJalaliDay(isoA, isoB) {
+      return formatJalaliShort(isoA) === formatJalaliShort(isoB);
+    }
+
+    function renderDashboard() {
+      const todayIso = new Date().toISOString();
+      const todaySales = db.sales.filter(s => isSameJalaliDay(s.dateIso, todayIso));
+      const todaySalesTotal = todaySales.reduce((s, x) => s + x.totalRevenue, 0);
+
+      // Strict Realized Net Profit: Calculated ONLY from verified (non-quarantined) invoices via MWA COGS
+      const verifiedSales = db.sales.filter(s => !s.quarantined);
+      const totalVerifiedProfit = verifiedSales.reduce((s, x) => s + x.netProfit, 0);
+      const todayVerifiedProfit = todaySales.filter(s => !s.quarantined).reduce((s, x) => s + x.netProfit, 0);
+
+      const cashBalance = getAccountBalance('1010');
+      const posBalance = getAccountBalance('1020');
+      const liquidTotal = cashBalance + posBalance;
+      const pendingCount = getPendingCount();
+
+      // 5-Color Inventory Counts
+      const counts = { black: 0, red: 0, yellow: 0, green: 0, blue: 0 };
+      db.products.forEach(p => { counts[getInventoryStatus(p).key]++; });
+      const totalSkus = db.products.length || 1;
+
+      const activeRecs = (db.ddmrpRecommendations || []).filter(r => !r.dismissed);
+
+      return `
+        <div class="grid-4">
+          <div class="kpi-card">
+            <span class="kpi-label">فروش امروز</span>
+            <span class="kpi-value">${formatToman(todaySalesTotal)}</span>
+            <span class="kpi-sub">${toFaDigits(todaySales.length)} فاکتور ثبت‌شده امروز</span>
+          </div>
+
+          <div class="kpi-card green">
+            <span class="kpi-label">سود خالص واقعی (فاکتورهای تأییدشده)</span>
+            <span class="kpi-value" style="color:var(--inv-green-bg)">${formatToman(totalVerifiedProfit)}</span>
+            <span class="kpi-sub">سود امروز: ${formatToman(todayVerifiedProfit)} · میانگین موزون</span>
+          </div>
+
+          <div class="kpi-card gold">
+            <span class="kpi-label">موجودی نقد صندوق و کارت‌خوان</span>
+            <span class="kpi-value">${formatToman(liquidTotal)}</span>
+            <span class="kpi-sub">نقد: ${formatNumber(cashBalance)} | POS: ${formatNumber(posBalance)}</span>
+          </div>
+
+          <div class="kpi-card ${pendingCount > 0 ? 'red' : 'green'}" style="cursor:pointer" onclick="setTab('inbox')">
+            <span class="kpi-label">منتظر تأیید مدیر / رفع قرنطینه</span>
+            <span class="kpi-value" style="color:${pendingCount > 0 ? 'var(--inv-red-bg)' : 'var(--inv-green-bg)'}">${toFaDigits(pendingCount)} مورد</span>
+            <span class="kpi-sub">${toFaDigits(db.approvalInbox.length)} فاکتور خرید · ${toFaDigits(db.quarantineQueue.length)} فروش قرنطینه</span>
+          </div>
+        </div>
+
+        <!-- 5-Color Inventory Health Bar -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">سلامت لحظه‌ای انبار (سیستم استاندارد ۵ رنگ)</h3>
+              <p class="card-subtitle">روی هر رنگ کلیک کنید تا مستقیماً کالاهای همان وضعیت را در انبار ببینید.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openInventoryWithFilter('all')">مشاهده کل انبار (${toFaDigits(db.products.length)} قلم)</button>
+          </div>
+
+          <div class="health-bar-wrap" title="نمای کلی سلامت انبار">
+            ${counts.black > 0 ? `<div class="health-seg" style="width:${(counts.black/totalSkus)*100}%;background:#1E293B" onclick="openInventoryWithFilter('black')" title="ناموجود: ${counts.black}"></div>` : ''}
+            ${counts.red > 0 ? `<div class="health-seg" style="width:${(counts.red/totalSkus)*100}%;background:#DC2626" onclick="openInventoryWithFilter('red')" title="بحرانی: ${counts.red}"></div>` : ''}
+            ${counts.yellow > 0 ? `<div class="health-seg" style="width:${(counts.yellow/totalSkus)*100}%;background:#D97706" onclick="openInventoryWithFilter('yellow')" title="نقطه سفارش: ${counts.yellow}"></div>` : ''}
+            ${counts.green > 0 ? `<div class="health-seg" style="width:${(counts.green/totalSkus)*100}%;background:#15803D" onclick="openInventoryWithFilter('green')" title="متعادل: ${counts.green}"></div>` : ''}
+            ${counts.blue > 0 ? `<div class="health-seg" style="width:${(counts.blue/totalSkus)*100}%;background:#2563EB" onclick="openInventoryWithFilter('blue')" title="انباشت: ${counts.blue}"></div>` : ''}
+          </div>
+
+          <div class="filter-pills">
+            <button type="button" class="inv-badge status-black" onclick="openInventoryWithFilter('black')"><span class="inv-dot"></span>مشکی (ناموجود): ${toFaDigits(counts.black)}</button>
+            <button type="button" class="inv-badge status-red" onclick="openInventoryWithFilter('red')"><span class="inv-dot"></span>قرمز (بحرانی): ${toFaDigits(counts.red)}</button>
+            <button type="button" class="inv-badge status-yellow" onclick="openInventoryWithFilter('yellow')"><span class="inv-dot"></span>زرد (نقطه سفارش): ${toFaDigits(counts.yellow)}</button>
+            <button type="button" class="inv-badge status-green" onclick="openInventoryWithFilter('green')"><span class="inv-dot"></span>سبز (متعادل): ${toFaDigits(counts.green)}</button>
+            <button type="button" class="inv-badge status-blue" onclick="openInventoryWithFilter('blue')"><span class="inv-dot"></span>آبی (انباشت / راکد): ${toFaDigits(counts.blue)}</button>
+          </div>
+        </div>
+
+        <!-- DDMRP Smart Velocity Recommendation -->
+        ${activeRecs.map(rec => `
+          <div class="ddmrp-card">
+            <div class="flex justify-between items-center flex-wrap gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="inv-badge status-yellow">پیشنهاد هوشمند سرعت فروش (DDMRP)</span>
+                  <strong style="color:var(--emerald-900);font-size:14.5px;">${escapeHtml(rec.productName)}</strong>
+                </div>
+                <p class="text-sm mt-2" style="color:#451A03;">${escapeHtml(rec.reason)}</p>
+                <p class="text-xs text-muted mt-2">
+                  تغییر پیشنهادی: حد قرمز از <strong>${toFaDigits(rec.currentRed)}</strong> به <strong>${toFaDigits(rec.suggestedRed)}</strong> |
+                  حد زرد (نقطه سفارش) از <strong>${toFaDigits(rec.currentYellow)}</strong> به <strong>${toFaDigits(rec.suggestedYellow)}</strong>
+                  (هیچ تنظیمی بدون تأیید شما تغییر نمی‌کند).
+                </p>
+              </div>
+              <div class="flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-primary btn-sm" onclick="applyDdmrpRecommendation('${rec.id}')">تأیید و اعمال آستانه پیشنهادی</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="dismissDdmrpRecommendation('${rec.id}')">نادیده گرفتن</button>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+
+        <!-- Recent Verified Transactions -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">آخرین فاکتورهای فروش ثبت‌شده</h3>
+              <p class="card-subtitle">سود هر فاکتور بر اساس بهای تمام‌شده میانگین موزون در لحظه فروش محاسبه شده است.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="setTab('pos')">+ ثبت فروش جدید</button>
+          </div>
+          ${db.sales.length === 0 ? `<p class="text-muted text-sm">هنوز هیچ فروشی ثبت نشده است.</p>` : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>شماره فاکتور</th>
+                    <th>تاریخ و ساعت</th>
+                    <th>مشتری / روش پرداخت</th>
+                    <th>مبلغ فروش</th>
+                    <th>سود خالص</th>
+                    <th>وضعیت صحت</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${db.sales.slice(0, 10).map(s => `
+                    <tr>
+                      <td class="font-bold">${escapeHtml(toFaDigits(s.ref))}</td>
+                      <td class="text-xs text-muted">${formatJalali(s.dateIso, true)}</td>
+                      <td>
+                        <div class="font-bold">${escapeHtml(s.customerName || 'مشتری حضوری')}</div>
+                        <div class="text-xs text-muted">${paymentLabel(s.paymentMethod)}${s.sayyadDueDate ? ` (سررسید: ${escapeHtml(s.sayyadDueDate)})` : ''}</div>
+                      </td>
+                      <td class="font-bold">${formatToman(s.totalRevenue)}</td>
+                      <td class="font-bold" style="color:${s.netProfit >= 0 ? 'var(--inv-green-bg)' : 'var(--inv-red-bg)'}">${formatToman(s.netProfit)}</td>
+                      <td>
+                        ${s.quarantined
+                          ? `<span class="inv-badge status-red" style="cursor:pointer" onclick="setTab('inbox')">قرنطینه (نیاز به تأیید مدیر)</span>`
+                          : `<span class="inv-badge status-green">تأیید و تراز شده</span>`
+                        }
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openInventoryWithFilter(filterKey) {
+      ui.invFilter = filterKey;
+      setTab('inventory');
+    }
+
+    function applyDdmrpRecommendation(recId) {
+      const rec = db.ddmrpRecommendations.find(r => r.id === recId);
+      if (!rec) return;
+      const prod = db.products.find(p => p.id === rec.productId);
+      if (prod) {
+        prod.redThreshold = rec.suggestedRed;
+        prod.yellowThreshold = rec.suggestedYellow;
+        if (prod.maxThreshold <= prod.yellowThreshold) {
+          prod.maxThreshold = prod.yellowThreshold + 25;
+        }
+      }
+      rec.dismissed = true;
+      saveDb();
+      showToast(`آستانه‌های رنگی «${rec.productName}» با تأیید شما به‌روزرسانی شد.`);
+      renderAll();
+    }
+
+    function dismissDdmrpRecommendation(recId) {
+      const rec = db.ddmrpRecommendations.find(r => r.id === recId);
+      if (rec) rec.dismissed = true;
+      saveDb();
+      showToast('پیشنهاد نادیده گرفته شد؛ تنظیمات قبلی شما حفظ ماند.', 'warn');
+      renderAll();
+    }
+
+    function paymentLabel(code) {
+      const map = { cash: 'نقدی', pos: 'کارت‌خوان (POS)', credit: 'نسیه', sayyad: 'چک صیادی' };
+      return map[code] || code;
+    }
+
+    /* ==========================================================================
+       TAB 2: FAST POS SALES WITH 3-TIER VALIDATION GATE (فروش سریع)
+       ========================================================================== */
+    function renderPos() {
+      const q = ui.posSearch.trim().toLowerCase();
+      const filtered = db.products.filter(p =>
+        !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q)
+      );
+
+      const cartTotal = ui.cart.reduce((s, item) => s + (item.qty * item.unitPrice), 0);
+
+      // Compute Tier-3 Warnings live
+      let tier3Warnings = [];
+      ui.cart.forEach(item => {
+        const prod = db.products.find(p => p.id === item.productId);
+        if (!prod) return;
+        const discountPct = prod.sellPrice > 0 ? ((prod.sellPrice - item.unitPrice) / prod.sellPrice) * 100 : 0;
+        if (ui.role === 'cashier' && discountPct > CASHIER_MAX_DISCOUNT_PCT) {
+          tier3Warnings.push(`تخفیف «${prod.name}» بیش از سقف مجاز فروشنده (${toFaDigits(CASHIER_MAX_DISCOUNT_PCT)}٪) است!`);
+        } else if (ui.role === 'owner' && item.unitPrice < Math.max(prod.avgCost, prod.lastPurchaseCost)) {
+          tier3Warnings.push(`هشدار فروش با ضرر: قیمت فروش «${prod.name}» (${formatToman(item.unitPrice)}) کمتر از آخرین بهای خرید (${formatToman(Math.max(prod.avgCost, prod.lastPurchaseCost))}) است!`);
+        }
+      });
+
+      const shortageItems = ui.cart.filter(item => {
+        const prod = db.products.find(p => p.id === item.productId);
+        return prod && item.qty > prod.stock;
+      });
+
+      return `
+        <div class="pos-grid">
+          <!-- Left/Right Catalog Picker -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">انتخاب سریع کالا</h3>
+                <p class="card-subtitle">روی هر کالا کلیک کنید تا فوری به سبد فروش اضافه شود (عملکرد آفلاین زیر ۵۰ میلی‌ثانیه).</p>
+              </div>
+              <span class="text-xs text-muted">${toFaDigits(filtered.length)} کالا</span>
+            </div>
+
+            <input type="text" id="posSearchInput" value="${escapeHtml(ui.posSearch)}" placeholder="جستجوی نام کالا یا کد بارکد (مثلاً: شارژر، کابل، SAM-25W)..." oninput="ui.posSearch=this.value; renderPosCatalogOnly()" />
+
+            <div class="product-grid" id="posCatalogGrid">
+              ${renderPosProductCards(filtered)}
+            </div>
+          </div>
+
+          <!-- Cart & 3-Tier Checkout Gate -->
+          <div class="card" style="position:sticky; top:84px;">
+            <div class="card-header">
+              <h3 class="card-title">سبد فاکتور فروش</h3>
+              ${ui.cart.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="clearCart()">خالی کردن</button>` : ''}
+            </div>
+
+            ${ui.posError ? `<div class="alert alert-danger"><strong>خطای لایه ۱ (مسدودکننده):</strong> ${escapeHtml(ui.posError)}</div>` : ''}
+
+            ${tier3Warnings.length > 0 ? `
+              <div class="alert alert-warning">
+                <div>
+                  <strong>هشدار لایه ۳ (حفظ سود و سقف تخفیف):</strong>
+                  ${tier3Warnings.map(w => `<div class="mt-2">• ${escapeHtml(w)}</div>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            ${shortageItems.length > 0 ? `
+              <div class="alert alert-gold">
+                <div>
+                  <strong>هشدار لایه ۲ (کسری موجودی انبار):</strong>
+                  برای ${toFaDigits(shortageItems.length)} قلم کالا موجودی سیستم کافی نیست. هنگام ثبت، می‌توانید فروش را در <strong>حالت قرنطینه</strong> انجام دهید تا کار مشتری معطل نماند.
+                </div>
+              </div>
+            ` : ''}
+
+            ${ui.cart.length === 0 ? `
+              <div style="text-align:center; padding:28px 12px; color:var(--text-soft); border:1.5px dashed var(--border); border-radius:12px;">
+                هنوز کالایی انتخاب نشده است.<br/>برای شروع، روی یکی از کالاهای سمت راست کلیک کنید.
+              </div>
+            ` : `
+              <div>
+                ${ui.cart.map((item, idx) => {
+                  const prod = db.products.find(p => p.id === item.productId);
+                  const isShort = prod && item.qty > prod.stock;
+                  return `
+                    <div class="cart-item" style="${isShort ? 'border-color:#D97706; background:#FFFBEB;' : ''}">
+                      <div class="cart-item-top">
+                        <div>
+                          <div class="font-bold text-sm">${escapeHtml(item.name)}</div>
+                          <div class="text-xs text-muted">
+                            موجودی سیستم: <strong>${toFaDigits(prod ? prod.stock : 0)}</strong>
+                            ${isShort ? `<span style="color:#B45309;font-weight:700;"> (کمبود ${toFaDigits(item.qty - Math.max(0, prod.stock))} عدد)</span>` : ''}
+                          </div>
+                        </div>
+                        <button type="button" style="color:#DC2626;font-weight:800;padding:4px 8px;" onclick="removeCartItem(${idx})" title="حذف">✕</button>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="qty-control">
+                          <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+                          <span class="qty-val">${toFaDigits(item.qty)}</span>
+                          <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, -1)">−</button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs text-muted">فی:</span>
+                          <input type="text" style="width:118px; padding:5px 8px; text-align:left; direction:ltr; font-weight:700;" value="${formatNumber(item.unitPrice)}" onchange="updateCartPrice(${idx}, this.value)" />
+                        </div>
+                        <div class="font-extrabold text-emerald text-sm">${formatToman(item.qty * item.unitPrice)}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+
+            <!-- Payment Selector -->
+            <div class="mt-3">
+              <label class="form-label">روش پرداخت مشتری</label>
+              <div class="payment-grid">
+                <button type="button" class="pay-opt ${ui.paymentMethod==='cash'?'selected':''}" onclick="setPayMethod('cash')">💵 نقدی</button>
+                <button type="button" class="pay-opt ${ui.paymentMethod==='pos'?'selected':''}" onclick="setPayMethod('pos')">💳 کارت‌خوان (POS)</button>
+                <button type="button" class="pay-opt ${ui.paymentMethod==='credit'?'selected':''}" onclick="setPayMethod('credit')">📒 نسیه</button>
+                <button type="button" class="pay-opt ${ui.paymentMethod==='sayyad'?'selected':''}" onclick="setPayMethod('sayyad')">🏦 چک صیادی</button>
+              </div>
+            </div>
+
+            ${(ui.paymentMethod === 'credit' || ui.paymentMethod === 'sayyad') ? `
+              <div class="form-group mt-2">
+                <label class="form-label">نام کامل مشتری (الزامی برای نسیه و چک) *</label>
+                <input type="text" value="${escapeHtml(ui.customerName)}" placeholder="مثلاً: آقای محمدی — فروشگاه پارس" oninput="ui.customerName=this.value; ui.posError=''" />
+              </div>
+            ` : `
+              <div class="form-group mt-2">
+                <label class="form-label">نام مشتری (اختیاری)</label>
+                <input type="text" value="${escapeHtml(ui.customerName)}" placeholder="مشتری حضوری" oninput="ui.customerName=this.value" />
+              </div>
+            `}
+
+            ${ui.paymentMethod === 'sayyad' ? `
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">تاریخ سررسید چک صیادی *</label>
+                  <input type="text" value="${escapeHtml(ui.sayyadDueDate)}" placeholder="مثلاً: ۱۴۰۵/۱۰/۱۵" oninput="ui.sayyadDueDate=this.value; ui.posError=''" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">شناسه صیادی (اختیاری)</label>
+                  <input type="text" value="${escapeHtml(ui.sayyadId)}" placeholder="۱۶ رقم شناسه" oninput="ui.sayyadId=this.value" />
+                </div>
+              </div>
+            ` : ''}
+
+            <div style="border-top:2px solid var(--border); margin-top:12px; padding-top:12px;">
+              <div class="flex justify-between items-center mb-3">
+                <span class="font-bold text-muted">جمع قابل پرداخت:</span>
+                <span style="font-size:20px;font-weight:800;color:var(--emerald-900);">${formatToman(cartTotal)}</span>
+              </div>
+              <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" onclick="attemptCheckout()">
+                ثبت نهایی فاکتور فروش
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPosProductCards(list) {
+      if (list.length === 0) {
+        return `<p class="text-sm text-muted" style="grid-column:1/-1;">کالایی با این جستجو یافت نشد.</p>`;
+      }
+      return list.map(p => {
+        const st = getInventoryStatus(p);
+        return `
+          <div class="prod-card ${p.stock <= 0 ? 'out-of-stock' : ''}" onclick="addToCart('${p.id}')">
+            <div>
+              <div class="flex justify-between items-center gap-2 mb-2">
+                <span class="inv-badge ${st.cls}" style="font-size:10.5px; padding:2px 7px;">
+                  <span class="inv-dot"></span>${st.short} (${toFaDigits(p.stock)})
+                </span>
+                <span class="prod-sku">${escapeHtml(p.sku)}</span>
+              </div>
+              <div class="prod-name">${escapeHtml(p.name)}</div>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="prod-price">${formatToman(p.sellPrice)}</span>
+              <span style="font-size:11px; color:var(--emerald-800); font-weight:700;">+ افزودن</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPosCatalogOnly() {
+      const grid = document.getElementById('posCatalogGrid');
+      if (!grid) return;
+      const q = ui.posSearch.trim().toLowerCase();
+      const filtered = db.products.filter(p => !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+      grid.innerHTML = renderPosProductCards(filtered);
+    }
+
+    function addToCart(productId) {
+      const p = db.products.find(x => x.id === productId);
+      if (!p) return;
+      ui.posError = '';
+      const existing = ui.cart.find(c => c.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        ui.cart.push({ productId: p.id, name: p.name, qty: 1, unitPrice: p.sellPrice });
+      }
+      renderAll();
+    }
+
+    function changeCartQty(idx, delta) {
+      if (!ui.cart[idx]) return;
+      ui.cart[idx].qty += delta;
+      if (ui.cart[idx].qty <= 0) ui.cart.splice(idx, 1);
+      ui.posError = '';
+      renderAll();
+    }
+
+    function updateCartPrice(idx, val) {
+      if (!ui.cart[idx]) return;
+      ui.cart[idx].unitPrice = parseNum(val);
+      ui.posError = '';
+      renderAll();
+    }
+
+    function removeCartItem(idx) {
+      ui.cart.splice(idx, 1);
+      ui.posError = '';
+      renderAll();
+    }
+
+    function clearCart() {
+      ui.cart = [];
+      ui.posError = '';
+      renderAll();
+    }
+
+    function setPayMethod(m) {
+      ui.paymentMethod = m;
+      ui.posError = '';
+      renderAll();
+    }
+
+    function attemptCheckout() {
+      // TIER 1: HARD BLOCK VALIDATIONS
+      if (ui.cart.length === 0) {
+        ui.posError = 'سبد فروش خالی است. لطفاً حداقل یک کالا انتخاب کنید.';
+        renderAll();
+        return;
+      }
+      for (const item of ui.cart) {
+        if (item.qty <= 0 || item.unitPrice <= 0) {
+          ui.posError = `تعداد و قیمت فروش برای «${item.name}» باید بزرگ‌تر از صفر باشد.`;
+          renderAll();
+          return;
+        }
+      }
+      if ((ui.paymentMethod === 'credit' || ui.paymentMethod === 'sayyad') && !ui.customerName.trim()) {
+        ui.posError = 'برای فروش نسیه یا چک صیادی، وارد کردن نام کامل مشتری الزامی است تا حساب‌ها دقیق بماند.';
+        renderAll();
+        return;
+      }
+      if (ui.paymentMethod === 'sayyad' && !ui.sayyadDueDate.trim()) {
+        ui.posError = 'لطفاً تاریخ سررسید چک صیادی را وارد کنید (مثلاً ۱۴۰۵/۱۰/۱۵).';
+        renderAll();
+        return;
+      }
+
+      // TIER 3: CASHIER DISCOUNT HARD GUARD (> 5%)
+      if (ui.role === 'cashier') {
+        for (const item of ui.cart) {
+          const prod = db.products.find(p => p.id === item.productId);
+          if (prod && prod.sellPrice > 0) {
+            const discPct = ((prod.sellPrice - item.unitPrice) / prod.sellPrice) * 100;
+            if (discPct > CASHIER_MAX_DISCOUNT_PCT) {
+              ui.posError = `تخفیف کالای «${prod.name}» (${toFaDigits(discPct.toFixed(1))}٪) از سقف مجاز فروشنده (${toFaDigits(CASHIER_MAX_DISCOUNT_PCT)}٪) بیشتر است. برای تخفیف بیشتر، تأیید مدیر لازم است.`;
+              renderAll();
+              return;
+            }
+          }
+        }
+      }
+
+      // TIER 2: SOFT BLOCK (STOCK SHORTAGE -> QUARANTINE MODAL)
+      const shortages = ui.cart.filter(item => {
+        const prod = db.products.find(p => p.id === item.productId);
+        return prod && item.qty > prod.stock;
+      });
+
+      if (shortages.length > 0) {
+        const listHtml = shortages.map(item => {
+          const prod = db.products.find(p => p.id === item.productId);
+          return `<li><strong>${escapeHtml(item.name)}</strong>: درخواست ${toFaDigits(item.qty)} عدد — موجودی ثبت‌شده در سیستم ${toFaDigits(prod.stock)} عدد</li>`;
+        }).join('');
+
+        openModal(`
+          <div class="modal-header">
+            <h3 class="modal-title" style="color:#B45309;">⚠ کنترل لایه ۲: کسری موجودی انبار</h3>
+            <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+          </div>
+          <div class="alert alert-warning">
+            <div>برای جلوگیری از معطل شدن مشتری جلوی پیشخوان، می‌توانید این فروش را در <strong>حالت قرنطینه</strong> ثبت کنید.</div>
+          </div>
+          <p class="text-sm mb-2">اقلام دارای کسری موجودی:</p>
+          <ul class="text-sm" style="padding-right:18px; margin-bottom:12px;">${listHtml}</ul>
+          <p class="text-xs text-muted">با ثبت در حالت قرنطینه، فاکتور مشتری صادر می‌شود اما یک هشدار رفع قرنطینه به <strong>صندوق تأیید مدیر</strong> ارسال شده و بستن پایان روز تا زمان وارد کردن فاکتور خرید جاافتاده مسدود می‌ماند.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" onclick="closeModal()">برگشت و اصلاح تعداد</button>
+            <button type="button" class="btn btn-gold" onclick="closeModal(); finalizeSale(true)">ثبت فروش در حالت قرنطینه (ارجاع به مدیر)</button>
+          </div>
+        `);
+        return;
+      }
+
+      // TIER 3: OWNER BELOW-COST PRE-COMMIT WARNING
+      if (ui.role === 'owner') {
+        const lossItems = ui.cart.filter(item => {
+          const prod = db.products.find(p => p.id === item.productId);
+          return prod && item.unitPrice < Math.max(prod.avgCost, prod.lastPurchaseCost);
+        });
+        if (lossItems.length > 0) {
+          openModal(`
+            <div class="modal-header">
+              <h3 class="modal-title" style="color:#DC2626;">⚠ هشدار لایه ۳: فروش زیر قیمت خرید!</h3>
+              <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+            </div>
+            <div class="alert alert-danger">
+              <div>شما در حال ثبت فروش با <strong>ضرر</strong> برای اقلام زیر هستید:</div>
+            </div>
+            <ul class="text-sm" style="padding-right:18px; margin-bottom:12px;">
+              ${lossItems.map(it => {
+                const p = db.products.find(x => x.id === it.productId);
+                return `<li><strong>${escapeHtml(it.name)}</strong>: قیمت فروش ${formatToman(it.unitPrice)} در برابر آخرین خرید ${formatToman(Math.max(p.avgCost, p.lastPurchaseCost))}</li>`;
+              }).join('')}
+            </ul>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-outline" onclick="closeModal()">اصلاح قیمت فروش</button>
+              <button type="button" class="btn btn-danger" onclick="closeModal(); finalizeSale(false)">با آگاهی کامل ثبت شود</button>
+            </div>
+          `);
+          return;
+        }
+      }
+
+      finalizeSale(false);
+    }
+
+    function finalizeSale(isQuarantined) {
+      const ref = `SAL-${db.seq.sale++}`;
+      const nowIso = new Date().toISOString();
+      const payAccountMap = { cash: '1010', pos: '1020', credit: '1100', sayyad: '1150' };
+      const payAcc = payAccountMap[ui.paymentMethod] || '1010';
+
+      let totalRevenue = 0;
+      let totalCogs = 0;
+      const saleItems = [];
+      const shortageDetails = [];
+
+      for (const item of ui.cart) {
+        const prod = db.products.find(p => p.id === item.productId);
+        if (!prod) continue;
+        const beforeStock = prod.stock;
+        const unitCost = prod.avgCost || prod.lastPurchaseCost || 0;
+        const lineTotal = item.qty * item.unitPrice;
+        const lineCogs = item.qty * unitCost;
+
+        totalRevenue += lineTotal;
+        totalCogs += lineCogs;
+        prod.stock -= item.qty;
+
+        if (item.qty > beforeStock) {
+          shortageDetails.push({
+            productId: prod.id,
+            name: prod.name,
+            shortageQty: item.qty - Math.max(0, beforeStock),
+            lastCost: prod.lastPurchaseCost || prod.avgCost || 0
+          });
+        }
+
+        saleItems.push({
+          productId: prod.id,
+          name: prod.name,
+          qty: item.qty,
+          unitPrice: item.unitPrice,
+          unitCostSnapshot: unitCost,
+          lineTotal,
+          lineCogs
+        });
+      }
+
+      // Post balanced immutable journal entry (Revenue + COGS)
+      const lines = [
+        { accountCode: payAcc, debit: totalRevenue, credit: 0 },
+        { accountCode: '4010', debit: 0, credit: totalRevenue }
+      ];
+      if (totalCogs > 0) {
+        lines.push({ accountCode: '5010', debit: totalCogs, credit: 0 });
+        lines.push({ accountCode: '1200', debit: 0, credit: totalCogs });
+      }
+
+      postJournal(db, {
+        dateIso: nowIso,
+        ref,
+        description: `فروش کالا — فاکتور ${ref} (${ui.customerName.trim() || 'مشتری حضوری'})${isQuarantined ? ' [قرنطینه]' : ''}`,
+        type: 'sale',
+        createdBy: ui.role === 'owner' ? 'مدیر' : 'صندوقدار',
+        lines
+      });
+
+      const saleRecord = {
+        id: uid('sale'),
+        ref,
+        dateIso: nowIso,
+        paymentMethod: ui.paymentMethod,
+        customerName: ui.customerName.trim() || 'مشتری حضوری',
+        sayyadDueDate: ui.paymentMethod === 'sayyad' ? ui.sayyadDueDate.trim() : '',
+        sayyadId: ui.paymentMethod === 'sayyad' ? ui.sayyadId.trim() : '',
+        totalRevenue,
+        totalCogs,
+        netProfit: totalRevenue - totalCogs,
+        quarantined: isQuarantined,
+        createdBy: ui.role === 'owner' ? 'مدیر' : 'صندوقدار',
+        items: saleItems
+      };
+      db.sales.unshift(saleRecord);
+
+      if (isQuarantined) {
+        db.quarantineQueue.unshift({
+          id: uid('qrn'),
+          saleId: saleRecord.id,
+          saleRef: ref,
+          dateIso: nowIso,
+          createdBy: saleRecord.createdBy,
+          shortages: shortageDetails
+        });
+      }
+
+      saveDb();
+
+      // Reset cart cleanly
+      ui.cart = [];
+      ui.customerName = '';
+      ui.sayyadDueDate = '';
+      ui.sayyadId = '';
+      ui.posError = '';
+
+      if (isQuarantined) {
+        showToast(`فاکتور ${toFaDigits(ref)} در حالت قرنطینه ثبت و به صندوق مدیر ارجاع شد.`, 'warn');
+      } else {
+        showToast(`فاکتور ${toFaDigits(ref)} با موفقیت ثبت و در دفتر کل تراز شد.`);
+      }
+      renderAll();
+    }
+
+    /* ==========================================================================
+       TAB 3: 5-COLOR SMART INVENTORY (انبار هوشمند ۵ رنگ)
+       ========================================================================== */
+    function renderInventory() {
+      const isOwner = ui.role === 'owner';
+      const counts = { all: db.products.length, black: 0, red: 0, yellow: 0, green: 0, blue: 0 };
+      db.products.forEach(p => { counts[getInventoryStatus(p).key]++; });
+
+      const q = ui.invSearch.trim().toLowerCase();
+      const filtered = db.products.filter(p => {
+        const st = getInventoryStatus(p).key;
+        const matchColor = ui.invFilter === 'all' || st === ui.invFilter;
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+        return matchColor && matchSearch;
+      });
+
+      const totalStockValuation = db.products.reduce((s, p) => s + (Math.max(0, p.stock) * p.avgCost), 0);
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">مدیریت انبار هوشمند ۵ رنگ</h3>
+              <p class="card-subtitle">
+                ${isOwner
+                  ? `ارزش کل موجودی انبار (بهای تمام‌شده): <strong>${formatToman(totalStockValuation)}</strong>`
+                  : `نمایش وضعیت موجودی و قیمت فروش (اطلاعات بهای خرید و سود برای صندوقدار محرمانه است)`
+                }
+              </p>
+            </div>
+            ${isOwner ? `<button type="button" class="btn btn-primary" onclick="openAddProductModal()">+ افزودن کالای جدید</button>` : ''}
+          </div>
+
+          <div class="flex justify-between items-center gap-3 flex-wrap mb-3">
+            <div class="filter-pills">
+              <button type="button" class="filter-pill ${ui.invFilter==='all'?'active':''}" onclick="ui.invFilter='all'; renderAll()">همه (${toFaDigits(counts.all)})</button>
+              <button type="button" class="filter-pill ${ui.invFilter==='black'?'active':''}" onclick="ui.invFilter='black'; renderAll()"><span class="inv-dot" style="background:#1E293B"></span>مشکی (${toFaDigits(counts.black)})</button>
+              <button type="button" class="filter-pill ${ui.invFilter==='red'?'active':''}" onclick="ui.invFilter='red'; renderAll()"><span class="inv-dot" style="background:#DC2626"></span>قرمز (${toFaDigits(counts.red)})</button>
+              <button type="button" class="filter-pill ${ui.invFilter==='yellow'?'active':''}" onclick="ui.invFilter='yellow'; renderAll()"><span class="inv-dot" style="background:#D97706"></span>زرد (${toFaDigits(counts.yellow)})</button>
+              <button type="button" class="filter-pill ${ui.invFilter==='green'?'active':''}" onclick="ui.invFilter='green'; renderAll()"><span class="inv-dot" style="background:#15803D"></span>سبز (${toFaDigits(counts.green)})</button>
+              <button type="button" class="filter-pill ${ui.invFilter==='blue'?'active':''}" onclick="ui.invFilter='blue'; renderAll()"><span class="inv-dot" style="background:#2563EB"></span>آبی (${toFaDigits(counts.blue)})</button>
+            </div>
+            <div style="min-width:220px; flex:0 1 280px;">
+              <input type="text" value="${escapeHtml(ui.invSearch)}" placeholder="جستجوی کالا یا کد..." oninput="ui.invSearch=this.value; renderAll()" />
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <p class="text-sm text-muted" style="padding:20px 0; text-align:center;">کالایی در این فیلتر یافت نشد.</p>
+          ` : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>کالا و کد</th>
+                    <th>موجودی فعلی</th>
+                    <th>وضعیت ۵ رنگ</th>
+                    ${isOwner ? `<th>بهای تمام‌شده (میانگین)</th>` : ''}
+                    <th>قیمت فروش</th>
+                    ${isOwner ? `<th>حاشیه سود</th><th>آستانه (قرمز / زرد / سقف)</th><th>عملیات</th>` : ''}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(p => {
+                    const st = getInventoryStatus(p);
+                    const marginPct = p.sellPrice > 0 ? Math.round(((p.sellPrice - p.avgCost) / p.sellPrice) * 100) : 0;
+                    return `
+                      <tr>
+                        <td>
+                          <div class="font-bold">${escapeHtml(p.name)}</div>
+                          <div class="text-xs text-muted">کد: ${escapeHtml(p.sku)} · واحد: ${escapeHtml(p.unit)}</div>
+                        </td>
+                        <td class="font-extrabold" style="font-size:15px; color:${p.stock <= 0 ? '#DC2626' : 'var(--text-main)'}">${toFaDigits(p.stock)} ${escapeHtml(p.unit)}</td>
+                        <td>
+                          <span class="inv-badge ${st.cls}"><span class="inv-dot"></span>${st.icon} ${st.label}</span>
+                          <div class="text-xs text-muted mt-2">${st.action}</div>
+                        </td>
+                        ${isOwner ? `<td class="font-bold text-muted">${formatToman(p.avgCost)}</td>` : ''}
+                        <td class="font-bold text-emerald">${formatToman(p.sellPrice)}</td>
+                        ${isOwner ? `
+                          <td>
+                            <span class="inv-badge ${marginPct < 10 ? 'status-red' : 'status-green'}">${toFaDigits(marginPct)}٪</span>
+                          </td>
+                          <td class="text-xs">
+                            <span style="color:#DC2626;font-weight:700;">≤${toFaDigits(p.redThreshold)}</span> /
+                            <span style="color:#D97706;font-weight:700;">≤${toFaDigits(p.yellowThreshold)}</span> /
+                            <span style="color:#2563EB;font-weight:700;">>${toFaDigits(p.maxThreshold)}</span>
+                          </td>
+                          <td>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="openThresholdModal('${p.id}')">تنظیم آستانه</button>
+                          </td>
+                        ` : ''}
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function openAddProductModal() {
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">افزودن کالای جدید به انبار</h3>
+          <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">نام کالا *</label>
+            <input type="text" id="npName" placeholder="مثلاً: هدست گیمینگ تسکو" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">کد کالا / بارکد *</label>
+            <input type="text" id="npSku" placeholder="مثلاً: TSC-512" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label">واحد</label>
+            <input type="text" id="npUnit" value="عدد" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">موجودی فعلی</label>
+            <input type="text" id="npStock" value="10" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">قیمت خرید (تومان) *</label>
+            <input type="text" id="npCost" placeholder="مثلاً: 350000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">قیمت فروش (تومان) *</label>
+          <input type="text" id="npSell" placeholder="مثلاً: 490000" />
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" style="color:#DC2626">آستانه قرمز (بحرانی)</label>
+            <input type="text" id="npRed" value="5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:#D97706">آستانه زرد (سفارش)</label>
+            <input type="text" id="npYellow" value="12" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:#2563EB">سقف متعادل (بالاتر = آبی)</label>
+            <input type="text" id="npMax" value="40" />
+          </div>
+        </div>
+        <div id="npErr" class="alert alert-danger hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">انصراف</button>
+          <button type="button" class="btn btn-primary" onclick="saveNewProduct()">ذخیره کالا در انبار</button>
+        </div>
+      `);
+    }
+
+    function saveNewProduct() {
+      const name = (document.getElementById('npName').value || '').trim();
+      const sku = (document.getElementById('npSku').value || '').trim() || `SKU-${Math.floor(100 + Math.random()*899)}`;
+      const unit = (document.getElementById('npUnit').value || 'عدد').trim();
+      const stock = Math.max(0, Math.round(parseNum(document.getElementById('npStock').value)));
+      const cost = Math.round(parseNum(document.getElementById('npCost').value));
+      const sell = Math.round(parseNum(document.getElementById('npSell').value));
+      const red = Math.max(1, Math.round(parseNum(document.getElementById('npRed').value)));
+      const yellow = Math.max(red + 1, Math.round(parseNum(document.getElementById('npYellow').value)));
+      const max = Math.max(yellow + 1, Math.round(parseNum(document.getElementById('npMax').value)));
+
+      const errBox = document.getElementById('npErr');
+      if (!name || cost <= 0 || sell <= 0) {
+        errBox.textContent = 'لطفاً نام کالا، قیمت خرید و قیمت فروش معتبر (بزرگ‌تر از صفر) وارد کنید.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const prod = {
+        id: uid('p'), sku, name, unit, stock,
+        avgCost: cost, lastPurchaseCost: cost, sellPrice: sell,
+        redThreshold: red, yellowThreshold: yellow, maxThreshold: max,
+        avgDailySales: 1
+      };
+      db.products.unshift(prod);
+
+      // Post balanced Opening Inventory journal entry if stock > 0
+      if (stock > 0) {
+        postJournal(db, {
+          dateIso: new Date().toISOString(),
+          ref: `NEW-${sku}`,
+          description: `ثبت موجودی اولیه کالای جدید: ${name} (${toFaDigits(stock)} ${unit})`,
+          type: 'opening',
+          createdBy: 'مدیر',
+          lines: [
+            { accountCode: '1200', debit: stock * cost, credit: 0 },
+            { accountCode: '3010', debit: 0, credit: stock * cost }
+          ]
+        });
+      }
+
+      saveDb();
+      closeModal();
+      showToast(`کالای «${name}» با موفقیت به انبار اضافه و در دفتر کل ثبت شد.`);
+      renderAll();
+    }
+
+    function openThresholdModal(productId) {
+      const p = db.products.find(x => x.id === productId);
+      if (!p) return;
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">تنظیم آستانه‌های رنگی و قیمت — ${escapeHtml(p.name)}</h3>
+          <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+        </div>
+        <p class="text-xs text-muted mb-3">آستانه‌های هشدار انبار را دقیقاً متناسب با سرعت فروش همین کالا تنظیم کنید.</p>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" style="color:#DC2626">حداکثر قرمز (بحرانی)</label>
+            <input type="text" id="thRed" value="${p.redThreshold}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:#D97706">حداکثر زرد (نقطه سفارش)</label>
+            <input type="text" id="thYellow" value="${p.yellowThreshold}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:#2563EB">سقف سبز (بالاتر = آبی)</label>
+            <input type="text" id="thMax" value="${p.maxThreshold}" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">قیمت فروش فعلی (تومان)</label>
+          <input type="text" id="thSell" value="${p.sellPrice}" />
+        </div>
+        <div id="thErr" class="alert alert-danger hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">انصراف</button>
+          <button type="button" class="btn btn-primary" onclick="saveThresholds('${p.id}')">ذخیره تغییرات</button>
+        </div>
+      `);
+    }
+
+    function saveThresholds(productId) {
+      const p = db.products.find(x => x.id === productId);
+      if (!p) return;
+      const r = Math.round(parseNum(document.getElementById('thRed').value));
+      const y = Math.round(parseNum(document.getElementById('thYellow').value));
+      const m = Math.round(parseNum(document.getElementById('thMax').value));
+      const sell = Math.round(parseNum(document.getElementById('thSell').value));
+      const errBox = document.getElementById('thErr');
+
+      if (!(r > 0 && y > r && m > y)) {
+        errBox.textContent = 'ترتیب عددی باید رعایت شود: صفر < آستانه قرمز < آستانه زرد < سقف متعادل.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (sell <= 0) {
+        errBox.textContent = 'قیمت فروش باید بزرگ‌تر از صفر باشد.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      p.redThreshold = r;
+      p.yellowThreshold = y;
+      p.maxThreshold = m;
+      p.sellPrice = sell;
+      saveDb();
+      closeModal();
+      showToast(`آستانه‌های رنگی «${p.name}» ذخیره شد.`);
+      renderAll();
+    }
+
+    /* ==========================================================================
+       TAB 4: OWNER APPROVAL INBOX & QUARANTINE QUEUE (ورودی خطاناپذیر)
+       ========================================================================== */
+    function analyzeDraft(draft) {
+      let mathErrors = [];
+      let rialAnomalies = [];
+      let calculatedGrandTotal = 0;
+
+      const analyzedItems = draft.items.map((item, idx) => {
+        const expectedLineTotal = Math.round(item.qty * item.unitPrice);
+        calculatedGrandTotal += expectedLineTotal;
+        const hasMathErr = item.qty <= 0 || item.unitPrice <= 0 || expectedLineTotal !== Math.round(item.reportedLineTotal);
+        if (hasMathErr) {
+          mathErrors.push(`ردیف ${toFaDigits(idx + 1)} (${item.name}): حاصل‌ضرب (${formatNumber(expectedLineTotal)}) با جمع اعلام‌شده (${formatNumber(item.reportedLineTotal)}) برابر نیست.`);
+        }
+
+        // 10x Rial/Toman Anomaly Guard
+        const existingProd = db.products.find(p => p.id === item.productId);
+        let hasRialAnomaly = false;
+        let priorCost = 0;
+        if (existingProd && existingProd.lastPurchaseCost > 0 && item.unitPrice > 0) {
+          priorCost = existingProd.lastPurchaseCost;
+          if (item.unitPrice >= priorCost * 5 || item.unitPrice <= priorCost * 0.2) {
+            hasRialAnomaly = true;
+            rialAnomalies.push(`ردیف ${toFaDigits(idx + 1)} (${item.name}): فی واردشده (${formatToman(item.unitPrice)}) نسبت به خرید قبلی (${formatToman(priorCost)}) غیرعادی است — احتمال خطای ریال/تومان!`);
+          }
+        }
+        return { ...item, expectedLineTotal, hasMathErr, hasRialAnomaly, priorCost };
+      });
+
+      const grandTotalMismatch = calculatedGrandTotal !== Math.round(draft.reportedGrandTotal);
+      if (grandTotalMismatch) {
+        mathErrors.push(`جمع کل فاکتور اعلام‌شده (${formatNumber(draft.reportedGrandTotal)}) با مجموع واقعی ردیف‌ها (${formatNumber(calculatedGrandTotal)}) تطابق ندارد.`);
+      }
+
+      const canApprove = draft.items.length > 0
+        && mathErrors.length === 0
+        && (rialAnomalies.length === 0 || !!draft.overrideAnomalyConfirmed);
+
+      return { analyzedItems, calculatedGrandTotal, grandTotalMismatch, mathErrors, rialAnomalies, canApprove };
+    }
+
+    function renderInbox() {
+      if (!ui.selectedDraftId && db.approvalInbox.length > 0) {
+        ui.selectedDraftId = db.approvalInbox[0].id;
+      }
+      const activeDraft = db.approvalInbox.find(d => d.id === ui.selectedDraftId) || db.approvalInbox[0] || null;
+      if (activeDraft) ui.selectedDraftId = activeDraft.id;
+
+      const analysis = activeDraft ? analyzeDraft(activeDraft) : null;
+
+      return `
+        <!-- SECTION A: HUMAN-IN-THE-LOOP PURCHASE INVOICE STAGING -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">بخش الف: صندوق تأیید فاکتور خرید (عکس / صدا / متن)</h3>
+              <p class="card-subtitle">هیچ داده استخراج‌شده از عکس یا صدا بدون بررسی خطاگیر و تأیید نهایی شما وارد انبار و دفتر کل نمی‌شود.</p>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                📷 بارگذاری عکس فاکتور
+                <input type="file" accept="image/*" style="display:none;" onchange="handleReceiptImageUpload(event)" />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openVoiceOrTextModal()">🎙️ ثبت با صدا یا متن سریع</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="loadFaultySampleDraft()">⚡ بارگذاری نمونه فاکتور خطادار بازار</button>
+            </div>
+          </div>
+
+          ${db.approvalInbox.length === 0 ? `
+            <div class="alert alert-success">
+              <div>صندوق تأیید فاکتورهای خرید کاملاً پاک است. برای آزمایش سیستم خطاگیر هوشمند، روی دکمه <strong>«بارگذاری نمونه فاکتور خطادار بازار»</strong> یا بارگذاری عکس کلیک کنید.</div>
+            </div>
+          ` : `
+            <!-- Pending Draft Selector Pills -->
+            <div class="filter-pills mb-3">
+              ${db.approvalInbox.map(d => `
+                <button type="button" class="filter-pill ${activeDraft && d.id === activeDraft.id ? 'active' : ''}" onclick="ui.selectedDraftId='${d.id}'; renderAll()">
+                  📄 ${escapeHtml(d.supplierName)} (${toFaDigits(d.items.length)} قلم)
+                </button>
+              `).join('')}
+            </div>
+
+            ${activeDraft && analysis ? `
+              <div class="verify-grid">
+                <!-- Receipt Visual / Voice Preview -->
+                <div class="receipt-preview">
+                  <div class="flex justify-between items-center mb-2">
+                    <strong class="text-sm text-emerald">پیش‌نمایش سند ورودی</strong>
+                    <span class="text-xs text-muted">${formatJalaliShort(activeDraft.createdAt)}</span>
+                  </div>
+                  ${activeDraft.imageDataUrl
+                    ? `<img src="${activeDraft.imageDataUrl}" alt="تصویر فاکتور بارگذاری‌شده" />`
+                    : `
+                      <div class="paper-bill-mock">
+                        <div class="font-extrabold mb-2" style="border-bottom:1px dashed #B45309; padding-bottom:6px;">
+                          🧾 ${escapeHtml(activeDraft.supplierName)}
+                        </div>
+                        <p class="text-xs mb-2">${escapeHtml(activeDraft.rawNote || 'پیش‌نویس استخراج‌شده در صف بررسی مدیر')}</p>
+                        <div class="text-xs" style="border-top:1px dashed #D97706; padding-top:6px;">
+                          <div>شماره فاکتور: <strong>${escapeHtml(toFaDigits(activeDraft.invoiceRef))}</strong></div>
+                          <div>جمع اعلام‌شده روی کاغذ: <strong>${formatToman(activeDraft.reportedGrandTotal)}</strong></div>
+                        </div>
+                      </div>
+                    `
+                  }
+                  <div class="form-group mt-3">
+                    <label class="form-label">نام تأمین‌کننده / عمده‌فروش</label>
+                    <input type="text" value="${escapeHtml(activeDraft.supplierName)}" onchange="updateDraftField('${activeDraft.id}', 'supplierName', this.value)" />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label">تسویه فاکتور</label>
+                      <select onchange="updateDraftField('${activeDraft.id}', 'paymentMode', this.value)">
+                        <option value="credit" ${activeDraft.paymentMode==='credit'?'selected':''}>حسابی (بستانکاری تأمین‌کننده)</option>
+                        <option value="cash" ${activeDraft.paymentMode==='cash'?'selected':''}>پرداخت نقدی از صندوق</option>
+                        <option value="pos" ${activeDraft.paymentMode==='pos'?'selected':''}>پرداخت از کارت/بانک</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">جمع کل اعلامی فاکتور</label>
+                      <input type="text" style="direction:ltr; text-align:left;" value="${formatNumber(activeDraft.reportedGrandTotal)}" onchange="updateDraftField('${activeDraft.id}', 'reportedGrandTotal', parseNum(this.value))" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Editable Verification Table & Live Deterministic Pre-Checker -->
+                <div>
+                  ${analysis.mathErrors.length > 0 ? `
+                    <div class="alert alert-danger">
+                      <div style="width:100%;">
+                        <strong>⛔ مسدودسازی خطای ریاضی (ثبت تا رفع خطا مجاز نیست):</strong>
+                        ${analysis.mathErrors.map(e => `<div class="text-xs mt-2">• ${escapeHtml(e)}</div>`).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${analysis.rialAnomalies.length > 0 ? `
+                    <div class="alert alert-warning">
+                      <div style="width:100%;">
+                        <strong>⚠ نگهبان خطای ریال/تومان (۱۰ برابری):</strong>
+                        ${analysis.rialAnomalies.map(e => `<div class="text-xs mt-2">• ${escapeHtml(e)}</div>`).join('')}
+                        <label class="flex items-center gap-2 mt-3 text-xs font-bold" style="cursor:pointer;">
+                          <input type="checkbox" style="width:auto;" ${activeDraft.overrideAnomalyConfirmed ? 'checked' : ''} onchange="updateDraftField('${activeDraft.id}', 'overrideAnomalyConfirmed', this.checked)" />
+                          <span>قیمت‌های غیرعادی بالا را با فاکتور اصلی چک کردم و صحت آن‌ها را تأیید می‌کنم.</span>
+                        </label>
+                      </div>
+                    </div>
+                  ` : ''}
+
+                  ${analysis.mathErrors.length === 0 && analysis.rialAnomalies.length === 0 ? `
+                    <div class="alert alert-success">
+                      <div>✅ تمام محاسبات ریاضی و کنترل‌های ریال/تومان ۱۰۰٪ سالم هستند. آماده ثبت قطعی در انبار و دفتر کل!</div>
+                    </div>
+                  ` : ''}
+
+                  <div class="table-wrap">
+                    <table style="min-width:560px;">
+                      <thead>
+                        <tr>
+                          <th>کالا</th>
+                          <th style="width:76px;">تعداد</th>
+                          <th style="width:130px;">فی خرید (تومان)</th>
+                          <th style="width:135px;">جمع ردیف اعلامی</th>
+                          <th>وضعیت خطاگیر</th>
+                          <th style="width:42px;"></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${analysis.analyzedItems.map((it, idx) => `
+                          <tr class="${it.hasMathErr ? 'row-error' : it.hasRialAnomaly ? 'row-anomaly' : ''}">
+                            <td>
+                              <select onchange="updateDraftItemProduct('${activeDraft.id}', ${idx}, this.value)">
+                                ${db.products.map(p => `<option value="${p.id}" ${p.id === it.productId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
+                              </select>
+                            </td>
+                            <td>
+                              <input type="text" style="text-align:center; padding:6px;" value="${toFaDigits(it.qty)}" onchange="updateDraftItem('${activeDraft.id}', ${idx}, 'qty', parseNum(this.value))" />
+                            </td>
+                            <td>
+                              <input type="text" style="direction:ltr; text-align:left; padding:6px; font-weight:700;" value="${formatNumber(it.unitPrice)}" onchange="updateDraftItem('${activeDraft.id}', ${idx}, 'unitPrice', parseNum(this.value))" />
+                              ${it.priorCost > 0 ? `<div class="text-xs text-muted mt-2">خرید قبلی: ${formatNumber(it.priorCost)}</div>` : ''}
+                            </td>
+                            <td>
+                              <input type="text" style="direction:ltr; text-align:left; padding:6px;" value="${formatNumber(it.reportedLineTotal)}" onchange="updateDraftItem('${activeDraft.id}', ${idx}, 'reportedLineTotal', parseNum(this.value))" />
+                              <div class="text-xs text-muted mt-2">جمع صحیح: ${formatNumber(it.expectedLineTotal)}</div>
+                            </td>
+                            <td>
+                              ${it.hasMathErr ? `
+                                <div class="text-xs text-danger font-bold">جمع اشتباه است!</div>
+                                <button type="button" class="btn btn-danger-soft btn-sm mt-2" onclick="fixDraftLineMath('${activeDraft.id}', ${idx})">اصلاح خودکار جمع</button>
+                              ` : ''}
+                              ${it.hasRialAnomaly ? `
+                                <div class="text-xs font-bold" style="color:#B45309;">احتمال خطای ریال/تومان!</div>
+                                ${it.unitPrice >= it.priorCost * 5 ? `<button type="button" class="btn btn-gold btn-sm mt-2" onclick="divideDraftPriceBy10('${activeDraft.id}', ${idx})">حذف یک صفر (÷۱۰)</button>` : ''}
+                              ` : ''}
+                              ${!it.hasMathErr && !it.hasRialAnomaly ? `<span class="inv-badge status-green">سالم ✓</span>` : ''}
+                            </td>
+                            <td>
+                              <button type="button" style="color:#DC2626;font-weight:800;" onclick="removeDraftLine('${activeDraft.id}', ${idx})">✕</button>
+                            </td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                      <tfoot>
+                        <tr>
+                          <td colspan="3">جمع واقعی ردیف‌ها: ${formatToman(analysis.calculatedGrandTotal)}</td>
+                          <td colspan="3">
+                            ${analysis.grandTotalMismatch
+                              ? `<button type="button" class="btn btn-danger-soft btn-sm" onclick="fixDraftGrandTotal('${activeDraft.id}', ${analysis.calculatedGrandTotal})">همسان‌سازی جمع کل با ردیف‌ها</button>`
+                              : `<span style="color:var(--inv-green-bg);">جمع کل منطبق است ✓</span>`
+                            }
+                          </td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+
+                  <div class="flex justify-between items-center flex-wrap gap-2 mt-3">
+                    <div class="flex gap-2">
+                      <button type="button" class="btn btn-outline btn-sm" onclick="addDraftLine('${activeDraft.id}')">+ افزودن ردیف کالا</button>
+                      <button type="button" class="btn btn-danger-soft btn-sm" onclick="discardDraft('${activeDraft.id}')">حذف پیش‌نویس</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" ${analysis.canApprove ? '' : 'disabled'} onclick="approvePurchaseDraft('${activeDraft.id}')">
+                      ✅ تأیید و ثبت قطعی در انبار و حساب‌ها
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          `}
+        </div>
+
+        <!-- SECTION B: QUARANTINE RESOLUTION QUEUE -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">بخش ب: صف رفع قرنطینه (فروش‌های با کسری موجودی)</h3>
+              <p class="card-subtitle">فروش‌هایی که در شلوغی مغازه با موجودی صفر ثبت شده‌اند اینجا منتظر ثبت خرید جاافتاده و رفع قرنطینه می‌مانند.</p>
+            </div>
+            <span class="inv-badge ${db.quarantineQueue.length > 0 ? 'status-red' : 'status-green'}">
+              ${db.quarantineQueue.length > 0 ? `${toFaDigits(db.quarantineQueue.length)} مورد باز` : 'بدون مورد قرنطینه ✓'}
+            </span>
+          </div>
+
+          ${db.quarantineQueue.length === 0 ? `
+            <p class="text-sm text-muted">هیچ فروش قرنطینه‌شده‌ای وجود ندارد. برای تست، در بخش «فروش سریع» کالای «شارژر فست ۲۵ وات سامسونگ» (موجودی صفر) را بفروشید.</p>
+          ` : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>شماره فاکتور فروش</th>
+                    <th>زمان و ثبت‌کننده</th>
+                    <th>اقلام دارای کسری</th>
+                    <th>عملیات رفع قرنطینه</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${db.quarantineQueue.map(q => `
+                    <tr>
+                      <td class="font-bold text-danger">${escapeHtml(toFaDigits(q.saleRef))}</td>
+                      <td class="text-xs text-muted">${formatJalali(q.dateIso, true)} · ${escapeHtml(q.createdBy)}</td>
+                      <td>
+                        ${q.shortages.map(sh => `<div class="text-xs">• <strong>${escapeHtml(sh.name)}</strong> (کسری: ${toFaDigits(sh.shortageQty)} عدد)</div>`).join('')}
+                      </td>
+                      <td>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="openQuarantineResolveModal('${q.id}')">
+                          ثبت خرید جاافتاده / اصلاح موجودی و رفع قرنطینه
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function updateDraftField(draftId, field, value) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d) return;
+      d[field] = value;
+      saveDb();
+      renderAll();
+    }
+
+    function updateDraftItem(draftId, idx, field, val) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d || !d.items[idx]) return;
+      d.items[idx][field] = val;
+      saveDb();
+      renderAll();
+    }
+
+    function updateDraftItemProduct(draftId, idx, productId) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      const p = db.products.find(x => x.id === productId);
+      if (!d || !d.items[idx] || !p) return;
+      d.items[idx].productId = p.id;
+      d.items[idx].name = p.name;
+      saveDb();
+      renderAll();
+    }
+
+    function fixDraftLineMath(draftId, idx) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d || !d.items[idx]) return;
+      d.items[idx].reportedLineTotal = Math.round(d.items[idx].qty * d.items[idx].unitPrice);
+      saveDb();
+      showToast('جمع ردیف به‌طور خودکار اصلاح شد.');
+      renderAll();
+    }
+
+    function divideDraftPriceBy10(draftId, idx) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d || !d.items[idx]) return;
+      d.items[idx].unitPrice = Math.round(d.items[idx].unitPrice / 10);
+      d.items[idx].reportedLineTotal = Math.round(d.items[idx].qty * d.items[idx].unitPrice);
+      saveDb();
+      showToast('یک صفر اضافه حذف شد (تبدیل ریال به تومان) و جمع ردیف اصلاح گردید.');
+      renderAll();
+    }
+
+    function fixDraftGrandTotal(draftId, exactTotal) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d) return;
+      d.reportedGrandTotal = exactTotal;
+      saveDb();
+      showToast('جمع کل فاکتور با مجموع ردیف‌ها همسان‌سازی شد.');
+      renderAll();
+    }
+
+    function addDraftLine(draftId) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d || db.products.length === 0) return;
+      const p = db.products[0];
+      d.items.push({ id: uid('li'), productId: p.id, name: p.name, qty: 1, unitPrice: p.lastPurchaseCost || 100000, reportedLineTotal: p.lastPurchaseCost || 100000 });
+      saveDb();
+      renderAll();
+    }
+
+    function removeDraftLine(draftId, idx) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d) return;
+      d.items.splice(idx, 1);
+      saveDb();
+      renderAll();
+    }
+
+    function discardDraft(draftId) {
+      db.approvalInbox = db.approvalInbox.filter(x => x.id !== draftId);
+      ui.selectedDraftId = db.approvalInbox[0]?.id || null;
+      saveDb();
+      showToast('پیش‌نویس حذف شد؛ هیچ تغییری در انبار یا حساب‌ها اعمال نشد.', 'warn');
+      renderAll();
+    }
+
+    function loadFaultySampleDraft() {
+      if (db.products.length < 3) {
+        showToast('ابتدا حداقل ۳ کالا در انبار داشته باشید یا دمو را بازنشانی کنید.', 'warn');
+        return;
+      }
+      const pA = db.products.find(p => p.id === 'p2') || db.products[0];
+      const pB = db.products.find(p => p.id === 'p7') || db.products[1];
+      const pC = db.products.find(p => p.id === 'p4') || db.products[2];
+
+      const num = db.seq.purchase++;
+      const draft = {
+        id: uid('draft'),
+        createdAt: new Date().toISOString(),
+        sourceType: 'sample',
+        supplierName: `پخش بازار تهران (فاکتور آزمایشی #${toFaDigits(num)})`,
+        invoiceRef: String(num),
+        paymentMode: 'credit',
+        rawNote: 'این نمونه عمداً دارای خطای ریال/تومان (ردیف ۱)، خطای جمع (ردیف ۲) و افزایش قیمت خرید مؤثر بر حاشیه سود (ردیف ۳) است.',
+        imageDataUrl: null,
+        reportedGrandTotal: (10 * pA.lastPurchaseCost * 10) + (5 * pB.lastPurchaseCost - 150000) + (4 * Math.round(pC.sellPrice * 0.96)),
+        overrideAnomalyConfirmed: false,
+        items: [
+          { id: uid('li'), productId: pA.id, name: pA.name, qty: 10, unitPrice: pA.lastPurchaseCost * 10, reportedLineTotal: 10 * pA.lastPurchaseCost * 10 },
+          { id: uid('li'), productId: pB.id, name: pB.name, qty: 5, unitPrice: pB.lastPurchaseCost, reportedLineTotal: (5 * pB.lastPurchaseCost) - 150000 },
+          { id: uid('li'), productId: pC.id, name: pC.name, qty: 4, unitPrice: Math.round(pC.sellPrice * 0.96), reportedLineTotal: 4 * Math.round(pC.sellPrice * 0.96) }
+        ]
+      };
+      db.approvalInbox.unshift(draft);
+      ui.selectedDraftId = draft.id;
+      saveDb();
+      showToast('نمونه فاکتور خطادار بازار در صندوق تأیید بارگذاری شد.');
+      renderAll();
+    }
+
+    function handleReceiptImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const p0 = db.products[0];
+        const num = db.seq.purchase++;
+        const draft = {
+          id: uid('draft'),
+          createdAt: new Date().toISOString(),
+          sourceType: 'image',
+          supplierName: `فاکتور تصویری جدید #${toFaDigits(num)}`,
+          invoiceRef: String(num),
+          paymentMode: 'credit',
+          rawNote: 'تصویر فاکتور بارگذاری شد. ردیف‌ها را کنار تصویر تطبیق داده و تأیید کنید.',
+          imageDataUrl: e.target.result,
+          reportedGrandTotal: p0 ? p0.lastPurchaseCost * 5 : 0,
+          overrideAnomalyConfirmed: false,
+          items: p0 ? [{ id: uid('li'), productId: p0.id, name: p0.name, qty: 5, unitPrice: p0.lastPurchaseCost, reportedLineTotal: p0.lastPurchaseCost * 5 }] : []
+        };
+        db.approvalInbox.unshift(draft);
+        ui.selectedDraftId = draft.id;
+        saveDb();
+        showToast('تصویر فاکتور در صندوق بررسی قرار گرفت. بدون تأیید شما چیزی ثبت نمی‌شود.');
+        renderAll();
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function openVoiceOrTextModal() {
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">ثبت فاکتور خرید با صدا یا متن سریع</h3>
+          <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+        </div>
+        <p class="text-xs text-muted mb-3">متن خرید را بنویسید یا دکمه میکروفن را بزنید تا به پیش‌نویس صندوق تأیید تبدیل شود (مثلاً: «۱۰ عدد شارژر فست قیمت ۴۵۰ هزار تومان»).</p>
+        <div class="form-group">
+          <label class="form-label">نام تأمین‌کننده</label>
+          <input type="text" id="vtSupplier" value="خرید جدید بازار" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">شرح صوتی یا متنی خرید</label>
+          <textarea id="vtText" rows="3" placeholder="مثلاً: ۱۰ عدد کابل تایپ‌سی فی ۱۹۵۰۰۰ تومان"></textarea>
+        </div>
+        <div class="flex gap-2 mb-3">
+          <button type="button" class="btn btn-gold btn-sm" id="btnStartVoice" onclick="startPersianSpeech()">🎙️ شروع ضبط صدای فارسی</button>
+          <span id="voiceStatus" class="text-xs text-muted" style="align-self:center;"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">انصراف</button>
+          <button type="button" class="btn btn-primary" onclick="parseVoiceTextToDraft()">ارسال به صندوق تأیید مدیر</button>
+        </div>
+      `);
+    }
+
+    function startPersianSpeech() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const st = document.getElementById('voiceStatus');
+      if (!SpeechRec) {
+        if (st) st.textContent = 'مرورگر شما ضبط صوت آفلاین را پشتیبانی نمی‌کند؛ لطفاً متن را تایپ کنید.';
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'fa-IR';
+      rec.interimResults = false;
+      if (st) st.textContent = 'در حال گوش دادن... صحبت کنید';
+      rec.onresult = (ev) => {
+        const text = ev.results[0][0].transcript;
+        const ta = document.getElementById('vtText');
+        if (ta) ta.value = (ta.value ? ta.value + ' ' : '') + text;
+        if (st) st.textContent = 'متن استخراج شد ✓';
+      };
+      rec.onerror = () => {
+        if (st) st.textContent = 'خطا در دریافت صدا؛ می‌توانید متن را دستی وارد کنید.';
+      };
+      rec.start();
+    }
+
+    function parseVoiceTextToDraft() {
+      const supplier = (document.getElementById('vtSupplier').value || 'خرید جدید بازار').trim();
+      const raw = (document.getElementById('vtText').value || '').trim();
+      const enRaw = toEnDigits(raw);
+      const nums = (enRaw.match(/\d+/g) || []).map(Number);
+
+      // Simple smart matching against existing product names
+      let matchedProd = db.products.find(p => raw && p.name.split(' ').some(w => w.length > 2 && raw.includes(w))) || db.products[0];
+      if (!matchedProd) {
+        showToast('ابتدا حداقل یک کالا در انبار تعریف کنید.', 'warn');
+        return;
+      }
+      const qty = nums.length >= 1 && nums[0] > 0 && nums[0] < 5000 ? nums[0] : 5;
+      let price = matchedProd.lastPurchaseCost || 100000;
+      if (nums.length >= 2) {
+        price = nums[1];
+        if (raw.includes('هزار') && price < 10000) price *= 1000;
+        if (raw.includes('میلیون') && price < 1000) price *= 1000000;
+      }
+      const total = qty * price;
+      const num = db.seq.purchase++;
+
+      const draft = {
+        id: uid('draft'),
+        createdAt: new Date().toISOString(),
+        sourceType: 'voice',
+        supplierName: supplier,
+        invoiceRef: String(num),
+        paymentMode: 'credit',
+        rawNote: `متن استخراج‌شده از صدا/یادداشت: «${raw || 'ثبت سریع'}»`,
+        imageDataUrl: null,
+        reportedGrandTotal: total,
+        overrideAnomalyConfirmed: false,
+        items: [{ id: uid('li'), productId: matchedProd.id, name: matchedProd.name, qty, unitPrice: price, reportedLineTotal: total }]
+      };
+
+      db.approvalInbox.unshift(draft);
+      ui.selectedDraftId = draft.id;
+      saveDb();
+      closeModal();
+      showToast('پیش‌نویس به صندوق تأیید مدیر منتقل شد؛ پس از بررسی تأیید کنید.');
+      renderAll();
+    }
+
+    function approvePurchaseDraft(draftId) {
+      const d = db.approvalInbox.find(x => x.id === draftId);
+      if (!d) return;
+      const analysis = analyzeDraft(d);
+      if (!analysis.canApprove) {
+        showToast('ابتدا تمام خطاهای ریاضی یا هشدارهای ریال/تومان را برطرف کنید.', 'error');
+        return;
+      }
+
+      const ref = `PUR-${d.invoiceRef || db.seq.purchase++}`;
+      const nowIso = new Date().toISOString();
+      const creditAccMap = { credit: '2010', cash: '1010', pos: '1020' };
+      const creditAcc = creditAccMap[d.paymentMode] || '2010';
+      const lppAlerts = [];
+
+      // Update inventory with Moving Weighted Average & check LPP Margin Guard
+      for (const it of d.items) {
+        const prod = db.products.find(p => p.id === it.productId);
+        if (!prod) continue;
+        const oldCost = prod.lastPurchaseCost;
+        const positiveStock = Math.max(0, prod.stock);
+        const newAvg = (positiveStock + it.qty) > 0
+          ? Math.round(((positiveStock * prod.avgCost) + (it.qty * it.unitPrice)) / (positiveStock + it.qty))
+          : it.unitPrice;
+
+        prod.avgCost = newAvg;
+        prod.lastPurchaseCost = it.unitPrice;
+        prod.stock += it.qty;
+
+        // LPP Margin Guard: check if current selling price yields < 10% margin or loss against NEW purchase cost
+        const newMarginPct = prod.sellPrice > 0 ? ((prod.sellPrice - it.unitPrice) / prod.sellPrice) * 100 : -100;
+        if (newMarginPct < 10) {
+          const suggestedSell = Math.ceil((it.unitPrice * 1.25) / 10000) * 10000;
+          lppAlerts.push({
+            productId: prod.id,
+            name: prod.name,
+            oldCost,
+            newCost: it.unitPrice,
+            currentSell: prod.sellPrice,
+            newMarginPct: Math.round(newMarginPct),
+            suggestedSell
+          });
+        }
+      }
+
+      // Post balanced journal entry
+      postJournal(db, {
+        dateIso: nowIso,
+        ref,
+        description: `خرید کالا تأییدشده — ${d.supplierName} (${toFaDigits(d.items.length)} قلم)`,
+        type: 'purchase',
+        createdBy: 'مدیر',
+        lines: [
+          { accountCode: '1200', debit: analysis.calculatedGrandTotal, credit: 0 },
+          { accountCode: creditAcc, debit: 0, credit: analysis.calculatedGrandTotal }
+        ]
+      });
+
+      // Remove from staging inbox
+      db.approvalInbox = db.approvalInbox.filter(x => x.id !== draftId);
+      ui.selectedDraftId = db.approvalInbox[0]?.id || null;
+      saveDb();
+      showToast(`فاکتور خرید ${toFaDigits(ref)} با موفقیت در انبار و دفتر کل ثبت قطعی شد.`);
+      renderAll();
+
+      // Trigger LPP Margin Guard Modal if any SKU margin dropped below 10%
+      if (lppAlerts.length > 0) {
+        openLppMarginGuardModal(lppAlerts);
+      }
+    }
+
+    function openLppMarginGuardModal(alerts) {
+      window.__pendingLppAlerts = alerts;
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title" style="color:#B45309;">🛡️ نگهبان حاشیه سود (هشدار افزایش قیمت خرید)</h3>
+          <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+        </div>
+        <div class="alert alert-warning">
+          <div>در فاکتور خریدی که همین الان تأیید کردید، قیمت خرید اقلام زیر بالا رفته و با قیمت فروش فعلی، <strong>حاشیه سود شما زیر ۱۰٪ یا منفی</strong> شده است:</div>
+        </div>
+        <div class="table-wrap mb-3">
+          <table style="min-width:480px;">
+            <thead>
+              <tr>
+                <th>کالا</th>
+                <th>خرید قبلی ← جدید</th>
+                <th>فروش فعلی (سود)</th>
+                <th>فروش پیشنهادی (سود ۲۰٪)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${alerts.map(a => `
+                <tr>
+                  <td class="font-bold">${escapeHtml(a.name)}</td>
+                  <td class="text-xs">${formatNumber(a.oldCost)} ← <strong class="text-danger">${formatNumber(a.newCost)}</strong></td>
+                  <td class="text-xs">${formatNumber(a.currentSell)} (<strong class="text-danger">${toFaDigits(a.newMarginPct)}٪</strong>)</td>
+                  <td class="font-extrabold text-emerald">${formatToman(a.suggestedSell)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">فعلاً قیمت فروش تغییر نکند</button>
+          <button type="button" class="btn btn-primary" onclick="applyLppAutoPricing()">⚡ به‌روزرسانی خودکار قیمت فروش</button>
+        </div>
+      `, true);
+    }
+
+    function applyLppAutoPricing() {
+      const alerts = window.__pendingLppAlerts || [];
+      alerts.forEach(a => {
+        const p = db.products.find(x => x.id === a.productId);
+        if (p) p.sellPrice = a.suggestedSell;
+      });
+      saveDb();
+      closeModal();
+      showToast(`قیمت فروش ${toFaDigits(alerts.length)} کالا برای حفظ حاشیه سود به‌روزرسانی شد.`);
+      renderAll();
+    }
+
+    function openQuarantineResolveModal(qrnId) {
+      const q = db.quarantineQueue.find(x => x.id === qrnId);
+      if (!q) return;
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">رفع قرنطینه فاکتور ${escapeHtml(toFaDigits(q.saleRef))}</h3>
+          <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+        </div>
+        <p class="text-sm text-muted mb-3">با تأیید زیر، خرید جاافتاده معادل کسری موجودی وارد انبار شده، سند حسابداری تراز ثبت می‌شود و وضعیت قرنطینه این فروش پاک می‌گردد.</p>
+        ${q.shortages.map((sh, i) => `
+          <div class="card mb-2" style="padding:12px;">
+            <div class="font-bold text-sm mb-2">${escapeHtml(sh.name)} (کسری: ${toFaDigits(sh.shortageQty)} عدد)</div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">تعداد خرید جاافتاده</label>
+                <input type="text" id="qrQty_${i}" value="${sh.shortageQty}" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">فی خرید واحد (تومان)</label>
+                <input type="text" id="qrCost_${i}" value="${sh.lastCost}" />
+              </div>
+            </div>
+          </div>
+        `).join('')}
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">انصراف</button>
+          <button type="button" class="btn btn-primary" onclick="confirmQuarantineResolve('${q.id}')">تأیید ورود کالا و رفع قرنطینه</button>
+        </div>
+      `);
+    }
+
+    function confirmQuarantineResolve(qrnId) {
+      const q = db.quarantineQueue.find(x => x.id === qrnId);
+      if (!q) return;
+      let totalPurchase = 0;
+
+      for (let i = 0; i < q.shortages.length; i++) {
+        const sh = q.shortages[i];
+        const qty = Math.max(sh.shortageQty, Math.round(parseNum(document.getElementById(`qrQty_${i}`)?.value)));
+        const cost = Math.max(1, Math.round(parseNum(document.getElementById(`qrCost_${i}`)?.value)));
+        const prod = db.products.find(p => p.id === sh.productId);
+        if (prod) {
+          prod.stock += qty;
+          prod.lastPurchaseCost = cost;
+          if (prod.avgCost <= 0) prod.avgCost = cost;
+        }
+        totalPurchase += qty * cost;
+      }
+
+      postJournal(db, {
+        dateIso: new Date().toISOString(),
+        ref: `ADJ-${q.saleRef}`,
+        description: `ثبت خرید جاافتاده و رفع قرنطینه فاکتور ${q.saleRef}`,
+        type: 'adjustment',
+        createdBy: 'مدیر',
+        lines: [
+          { accountCode: '1200', debit: totalPurchase, credit: 0 },
+          { accountCode: '2010', debit: 0, credit: totalPurchase }
+        ]
+      });
+
+      const sale = db.sales.find(s => s.id === q.saleId);
+      if (sale) sale.quarantined = false;
+      db.quarantineQueue = db.quarantineQueue.filter(x => x.id !== qrnId);
+
+      saveDb();
+      closeModal();
+      showToast(`قرنطینه فاکتور ${toFaDigits(q.saleRef)} با موفقیت برطرف و در دفتر کل تراز شد.`);
+      renderAll();
+    }
+
+    /* ==========================================================================
+       TAB 5: END-OF-DAY CLOSE, IMMUTABLE JOURNAL & DATA EXPORT
+       ========================================================================== */
+    function renderEod() {
+      const isOwner = ui.role === 'owner';
+      const systemCash = getAccountBalance('1010');
+      const systemPos = getAccountBalance('1020');
+
+      const countedCash = ui.eodCashInput === '' ? systemCash : parseNum(ui.eodCashInput);
+      const countedPos = ui.eodPosInput === '' ? systemPos : parseNum(ui.eodPosInput);
+      const cashDiff = countedCash - systemCash;
+      const posDiff = countedPos - systemPos;
+      const hasUnresolvedQuarantine = db.quarantineQueue.length > 0;
+
+      const integrity = verifyLedgerIntegrity();
+
+      return `
+        <!-- GUIDED 2-MINUTE END-OF-DAY RECONCILIATION -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">بستن هوشمند پایان روز (تطبیق ۲ دقیقه‌ای صندوق و کارت‌خوان)</h3>
+              <p class="card-subtitle">مبلغ شمارش‌شده نقد و جمع گزارش پایان روز دستگاه کارت‌خوان (Z-Report) را وارد کنید تا هرگونه مغایرت حتی ۱ تومانی مشخص شود.</p>
+            </div>
+            <span class="inv-badge ${hasUnresolvedQuarantine ? 'status-red' : 'status-green'}">
+              ${hasUnresolvedQuarantine ? `مسدود به دلیل ${toFaDigits(db.quarantineQueue.length)} مورد قرنطینه` : 'آماده بستن روز ✓'}
+            </span>
+          </div>
+
+          ${hasUnresolvedQuarantine ? `
+            <div class="alert alert-danger">
+              <div class="flex justify-between items-center flex-wrap gap-2" style="width:100%;">
+                <span><strong>بستن پاک پایان روز مسدود است:</strong> ${toFaDigits(db.quarantineQueue.length)} فروش در حالت قرنطینه (کسری انبار) هنوز توسط مدیر تعیین تکلیف نشده است.</span>
+                ${isOwner ? `<button type="button" class="btn btn-danger btn-sm" onclick="setTab('inbox')">رفتن به صف رفع قرنطینه</button>` : ''}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="grid-2">
+            <div class="card" style="background:#FAFBFD; margin:0;">
+              <div class="text-xs text-muted">مانده نقد ثبت‌شده در سیستم:</div>
+              <div class="font-extrabold text-emerald" style="font-size:18px; margin:4px 0 12px;">${formatToman(systemCash)}</div>
+              <div class="form-group">
+                <label class="form-label">موجودی نقد شمارش‌شده داخل دخل (تومان)</label>
+                <input type="text" style="direction:ltr;text-align:left;font-weight:700;" value="${ui.eodCashInput === '' ? formatNumber(systemCash) : escapeHtml(ui.eodCashInput)}" oninput="ui.eodCashInput=this.value; renderAll()" />
+              </div>
+              <div class="text-sm font-bold" style="color:${cashDiff === 0 ? 'var(--inv-green-bg)' : '#DC2626'}">
+                ${cashDiff === 0 ? '✅ صندوق نقد کاملاً تراز است (مغایرت: ۰ تومان)' : `⚠ مغایرت نقدی: ${formatToman(cashDiff)} (${cashDiff > 0 ? 'اضافه صندوق' : 'کسری صندوق'})`}
+              </div>
+            </div>
+
+            <div class="card" style="background:#FAFBFD; margin:0;">
+              <div class="text-xs text-muted">مانده کارت‌خوان ثبت‌شده در سیستم:</div>
+              <div class="font-extrabold text-emerald" style="font-size:18px; margin:4px 0 12px;">${formatToman(systemPos)}</div>
+              <div class="form-group">
+                <label class="form-label">جمع گزارش پایان روز کارت‌خوان / Z-Report (تومان)</label>
+                <input type="text" style="direction:ltr;text-align:left;font-weight:700;" value="${ui.eodPosInput === '' ? formatNumber(systemPos) : escapeHtml(ui.eodPosInput)}" oninput="ui.eodPosInput=this.value; renderAll()" />
+              </div>
+              <div class="text-sm font-bold" style="color:${posDiff === 0 ? 'var(--inv-green-bg)' : '#DC2626'}">
+                ${posDiff === 0 ? '✅ دستگاه کارت‌خوان کاملاً تراز است (مغایرت: ۰ تومان)' : `⚠ مغایرت کارت‌خوان: ${formatToman(posDiff)}`}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <label class="form-label">توضیحات پایان روز ${(cashDiff !== 0 || posDiff !== 0) ? '(برای ثبت مغایرت الزامی است *)' : '(اختیاری)'}</label>
+            <input type="text" value="${escapeHtml(ui.eodNote)}" placeholder="مثلاً: شیفت عصر بدون مغایرت بسته شد..." oninput="ui.eodNote=this.value" />
+          </div>
+
+          <div class="flex justify-between items-center flex-wrap gap-2 mt-3">
+            <span class="text-xs text-muted">در صورت وجود مغایرت تأییدشده، سند تعدیل «کسری/اضافه صندوق» به‌صورت خودکار و شفاف ثبت می‌شود.</span>
+            <button type="button" class="btn btn-primary" ${hasUnresolvedQuarantine ? 'disabled' : ''} onclick="submitEodClose()">
+              🔒 ثبت رسمی بستن پایان روز
+            </button>
+          </div>
+
+          ${db.eodHistory.length > 0 ? `
+            <div class="mt-4">
+              <div class="font-bold text-sm mb-2">تاریخچه بستن روزهای اخیر</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>شناسه</th><th>تاریخ و ساعت</th><th>توسط</th><th>مغایرت نقدی</th><th>مغایرت POS</th><th>توضیحات</th></tr>
+                  </thead>
+                  <tbody>
+                    ${db.eodHistory.slice(0, 6).map(e => `
+                      <tr>
+                        <td class="font-bold">${escapeHtml(toFaDigits(e.ref))}</td>
+                        <td class="text-xs text-muted">${formatJalali(e.dateIso, true)}</td>
+                        <td>${escapeHtml(e.closedBy)}</td>
+                        <td class="font-bold" style="color:${e.cashDiff===0?'var(--inv-green-bg)':'#DC2626'}">${formatToman(e.cashDiff)}</td>
+                        <td class="font-bold" style="color:${e.posDiff===0?'var(--inv-green-bg)':'#DC2626'}">${formatToman(e.posDiff)}</td>
+                        <td class="text-xs">${escapeHtml(e.note || '—')}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        ${isOwner ? `
+          <!-- OWNER DATA EXPORT, BACKUP & DEMO CONTROLS -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">مالکیت کامل داده‌ها، خروجی اکسل و پشتیبان‌گیری آفلاین</h3>
+                <p class="card-subtitle">تمام اطلاعات روی دستگاه خودتان ذخیره است و هر لحظه با یک کلیک در اکسل یا فایل پشتیبان قابل دریافت است.</p>
+              </div>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportInventoryCsv()">📊 خروجی اکسل انبار (CSV فارسی)</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportSalesJournalCsv()">📑 خروجی اکسل فاکتورها و دفتر کل (CSV)</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="exportBackupJson()">💾 پشتیبان‌گیری کامل (JSON)</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                📂 بازیابی نسخه پشتیبان (JSON)
+                <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="confirmResetMode('demo')">🔄 بازنشانی به دمو</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="confirmResetMode('empty')">🧹 شروع با اطلاعات خالی</button>
+            </div>
+          </div>
+
+          <!-- READ-ONLY IMMUTABLE DOUBLE-ENTRY JOURNAL TABLE -->
+          <div class="card mt-4">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">دفتر کل دوبل تغییرناپذیر (فقط خواندنی — مخصوص مدیر و حسابرس)</h3>
+                <p class="card-subtitle">هیچ سندی حذف یا ویرایش نمی‌شود؛ تمام عملیات مغازه به‌صورت خودکار به اسناد دوطرفه تراز تبدیل شده‌اند.</p>
+              </div>
+              <span class="inv-badge ${integrity.healthy ? 'status-green' : 'status-red'}">
+                ${integrity.healthy ? `✓ ${toFaDigits(integrity.entryCount)} سند کاملاً تراز` : 'خطای تراز!'}
+              </span>
+            </div>
+
+            ${db.ledger.length === 0 ? `<p class="text-sm text-muted">هنوز سندی در دفتر کل ثبت نشده است.</p>` : `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>تاریخ</th>
+                      <th>شماره سند</th>
+                      <th>شرح عملیات</th>
+                      <th>حساب</th>
+                      <th>بدهکار (تومان)</th>
+                      <th>بستانکار (تومان)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${[...db.ledger].reverse().map(entry => entry.lines.map((line, i) => `
+                      <tr>
+                        <td class="text-xs text-muted">${i === 0 ? formatJalaliShort(entry.dateIso) : ''}</td>
+                        <td class="font-bold text-xs">${i === 0 ? escapeHtml(toFaDigits(entry.ref)) : ''}</td>
+                        <td class="text-xs">${i === 0 ? escapeHtml(entry.description) : ''}</td>
+                        <td class="text-xs font-bold">${escapeHtml(line.accountName)}</td>
+                        <td class="font-bold" style="color:${line.debit > 0 ? 'var(--emerald-900)' : '#CBD5E1'}">${line.debit > 0 ? formatNumber(line.debit) : '—'}</td>
+                        <td class="font-bold" style="color:${line.credit > 0 ? 'var(--gold-600)' : '#CBD5E1'}">${line.credit > 0 ? formatNumber(line.credit) : '—'}</td>
+                      </tr>
+                    `).join('')).join('')}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="4">جمع کل دفتر کل (اثبات ریاضی تراز: بدهکار = بستانکار)</td>
+                      <td>${formatToman(integrity.totalDebit)}</td>
+                      <td>${formatToman(integrity.totalCredit)}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            `}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function submitEodClose() {
+      if (db.quarantineQueue.length > 0) {
+        showToast('ابتدا موارد قرنطینه باید توسط مدیر برطرف شوند.', 'error');
+        return;
+      }
+      const systemCash = getAccountBalance('1010');
+      const systemPos = getAccountBalance('1020');
+      const countedCash = ui.eodCashInput === '' ? systemCash : parseNum(ui.eodCashInput);
+      const countedPos = ui.eodPosInput === '' ? systemPos : parseNum(ui.eodPosInput);
+      const cashDiff = countedCash - systemCash;
+      const posDiff = countedPos - systemPos;
+
+      if ((cashDiff !== 0 || posDiff !== 0) && !ui.eodNote.trim()) {
+        showToast('به دلیل وجود مغایرت، لطفاً علت را در کادر توضیحات بنویسید.', 'warn');
+        return;
+      }
+
+      const ref = `EOD-${db.seq.eod++}`;
+      const nowIso = new Date().toISOString();
+
+      // Log balanced over/short entries if cash or POS differs
+      if (cashDiff !== 0) {
+        const amt = Math.abs(cashDiff);
+        postJournal(db, {
+          dateIso: nowIso,
+          ref: `${ref}-C`,
+          description: `تعدیل ${cashDiff > 0 ? 'اضافه' : 'کسری'} صندوق نقد در بستن روز (${ui.eodNote.trim()})`,
+          type: 'eod_adj',
+          createdBy: ui.role === 'owner' ? 'مدیر' : 'صندوقدار',
+          lines: cashDiff > 0
+            ? [{ accountCode: '1010', debit: amt, credit: 0 }, { accountCode: '5090', debit: 0, credit: amt }]
+            : [{ accountCode: '5090', debit: amt, credit: 0 }, { accountCode: '1010', debit: 0, credit: amt }]
+        });
+      }
+      if (posDiff !== 0) {
+        const amt = Math.abs(posDiff);
+        postJournal(db, {
+          dateIso: nowIso,
+          ref: `${ref}-P`,
+          description: `تعدیل مغایرت کارت‌خوان در بستن روز (${ui.eodNote.trim()})`,
+          type: 'eod_adj',
+          createdBy: ui.role === 'owner' ? 'مدیر' : 'صندوقدار',
+          lines: posDiff > 0
+            ? [{ accountCode: '1020', debit: amt, credit: 0 }, { accountCode: '5090', debit: 0, credit: amt }]
+            : [{ accountCode: '5090', debit: amt, credit: 0 }, { accountCode: '1020', debit: 0, credit: amt }]
+        });
+      }
+
+      db.eodHistory.unshift({
+        id: uid('eod'),
+        ref,
+        dateIso: nowIso,
+        closedBy: ui.role === 'owner' ? 'مدیر' : 'صندوقدار',
+        systemCash, countedCash, cashDiff,
+        systemPos, countedPos, posDiff,
+        note: ui.eodNote.trim() || 'تطبیق کامل بدون مغایرت'
+      });
+
+      ui.eodCashInput = '';
+      ui.eodPosInput = '';
+      ui.eodNote = '';
+      saveDb();
+      showToast(`بستن روز ${toFaDigits(ref)} با موفقیت ثبت و تراز شد.`);
+      renderAll();
+    }
+
+    /* ==========================================================================
+       EXPORT (UTF-8 BOM CSV FOR PERSIAN EXCEL) & JSON BACKUP / RESTORE
+       ========================================================================== */
+    function downloadBlob(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function csvEscape(v) {
+      const s = String(v ?? '').replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function exportInventoryCsv() {
+      const headers = ['کد کالا', 'نام کالا', 'واحد', 'موجودی فعلی', 'وضعیت رنگی', 'بهای تمام‌شده میانگین (تومان)', 'قیمت فروش (تومان)', 'آستانه قرمز', 'آستانه زرد', 'سقف متعادل'];
+      const rows = db.products.map(p => [
+        p.sku, p.name, p.unit, p.stock, getInventoryStatus(p).label,
+        p.avgCost, p.sellPrice, p.redThreshold, p.yellowThreshold, p.maxThreshold
+      ]);
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(csvEscape).join(',')).join('\r\n');
+      downloadBlob(`wintaraz-inventory-${Date.now()}.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast('فایل اکسل انبار (CSV فارسی با BOM) دانلود شد.');
+    }
+
+    function exportSalesJournalCsv() {
+      const headers = ['تاریخ شمسی', 'شماره سند', 'نوع عملیات', 'شرح', 'حساب', 'بدهکار (تومان)', 'بستانکار (تومان)'];
+      const rows = [];
+      db.ledger.forEach(entry => {
+        entry.lines.forEach(line => {
+          rows.push([
+            formatJalaliShort(entry.dateIso),
+            entry.ref,
+            entry.type,
+            entry.description,
+            line.accountName,
+            line.debit,
+            line.credit
+          ]);
+        });
+      });
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(csvEscape).join(',')).join('\r\n');
+      downloadBlob(`wintaraz-journal-${Date.now()}.csv`, csv, 'text/csv;charset=utf-8;');
+      showToast('فایل اکسل دفتر کل و فاکتورها دانلود شد.');
+    }
+
+    function exportBackupJson() {
+      const payload = JSON.stringify(db, null, 2);
+      downloadBlob(`wintaraz-backup-${Date.now()}.json`, payload, 'application/json;charset=utf-8;');
+      showToast('نسخه پشتیبان کامل (JSON) ذخیره شد.');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.products) || !Array.isArray(parsed.ledger)) {
+            throw new Error('ساختار فایل پشتیبان نامعتبر است.');
+          }
+          const check = verifyLedgerIntegrity(parsed);
+          if (!check.healthy) {
+            throw new Error('دفتر کل داخل فایل پشتیبان تراز نیست و به دلایل امنیتی رد شد.');
+          }
+          db = parsed;
+          ui.cart = [];
+          ui.selectedDraftId = db.approvalInbox[0]?.id || null;
+          saveDb();
+          showToast('پشتیبان با موفقیت بازیابی و تراز کل آن تأیید شد.');
+          renderAll();
+        } catch (err) {
+          showToast(err.message || 'خطا در خواندن فایل پشتیبان!', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmResetMode(mode) {
+      const isDemo = mode === 'demo';
+      openModal(`
+        <div class="modal-header">
+          <h3 class="modal-title">${isDemo ? 'بازنشانی به داده‌های نمونه دمو' : 'شروع با اطلاعات خالی (فروشگاه جدید)'}</h3>
+          <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+        </div>
+        <p class="text-sm text-muted mb-3">
+          ${isDemo
+            ? 'تمام داده‌های فعلی پاک شده و فروشگاه نمونه با ۸ کالا، فاکتورهای تست و نمونه فاکتور خطادار بازار مجدداً بارگذاری می‌شود.'
+            : 'تمام داده‌های آزمایشی پاک شده و یک فروشگاه کاملاً خالی برای شروع کار واقعی شما آماده می‌شود.'
+          }
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">انصراف</button>
+          <button type="button" class="btn ${isDemo ? 'btn-primary' : 'btn-danger'}" onclick="executeReset('${mode}')">تأیید و اجرا</button>
+        </div>
+      `);
+    }
+
+    function executeReset(mode) {
+      db = mode === 'demo' ? buildDemoDatabase() : buildEmptyDatabase();
+      ui.cart = [];
+      ui.posError = '';
+      ui.invFilter = 'all';
+      ui.selectedDraftId = db.approvalInbox[0]?.id || null;
+      saveDb();
+      closeModal();
+      showToast(mode === 'demo' ? 'داده‌های نمونه دمو با موفقیت بازنشانی شدند.' : 'فروشگاه خالی آماده ثبت اطلاعات واقعی شماست.');
+      renderAll();
+    }
+
+    /* ==========================================================================
+       MASTER RENDER & BOOTSTRAP
+       ========================================================================== */
+    function renderAll() {
+      renderNavigation();
+      const root = document.getElementById('appRoot');
+      if (ui.tab === 'dashboard' && ui.role === 'owner') {
+        root.innerHTML = renderDashboard();
+      } else if (ui.tab === 'pos') {
+        root.innerHTML = renderPos();
+      } else if (ui.tab === 'inventory') {
+        root.innerHTML = renderInventory();
+      } else if (ui.tab === 'inbox' && ui.role === 'owner') {
+        root.innerHTML = renderInbox();
+      } else {
+        root.innerHTML = renderEod();
+      }
+    }
+
+    // Boot Application
+    loadDb();
+    renderAll();
+  </script>
+</body>
+</html>
